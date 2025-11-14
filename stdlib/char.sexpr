@@ -1,0 +1,1197 @@
+(def "char"
+  (lam "n"
+    (var "n")))
+
+(def "eqChar"
+  (var "eqNat"))
+
+(def "emptyString"
+  (var "nil"))
+
+(def "stringCons"
+  (var "cons"))
+
+(def "stringAppend"
+  (var "append"))
+
+(def "stringLength"
+  (var "length"))
+
+(def "stringEq"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "s1"
+        (lam "s2"
+          (app
+            (app
+              (var "s1")
+              (lam "h1"
+                (lam "t1"
+                  (app
+                    (app
+                      (var "s2")
+                      (lam "h2"
+                        (lam "t2"
+                          (app
+                            (app
+                              (var "and")
+                              (app
+                                (app
+                                  (var "eqChar")
+                                  (var "h1"))
+                                (var "h2")))
+                            (app
+                              (app
+                                (var "rec")
+                                (var "t1"))
+                              (var "t2"))))))
+                    (var "false")))))
+            (app
+              (var "isEmpty")
+              (var "s2"))))))))
+
+(def "charSpace"
+  (app
+    (app
+      (var "add")
+      (var "nat30"))
+    (var "nat2")))
+
+(def "charExclaim"
+  (app
+    (app
+      (var "add")
+      (var "nat30"))
+    (var "nat3")))
+
+(def "charQuote"
+  (app
+    (app
+      (var "add")
+      (var "nat30"))
+    (var "nat4")))
+
+(def "charHash"
+  (app
+    (app
+      (var "add")
+      (var "nat30"))
+    (var "nat5")))
+
+(def "charDollar"
+  (app
+    (app
+      (var "add")
+      (var "nat30"))
+    (var "nat6")))
+
+(def "charPercent"
+  (app
+    (app
+      (var "add")
+      (var "nat30"))
+    (var "nat7")))
+
+(def "charAmp"
+  (app
+    (app
+      (var "add")
+      (var "nat30"))
+    (var "nat8")))
+
+(def "charSingleQuote"
+  (app
+    (app
+      (var "add")
+      (var "nat30"))
+    (var "nat9")))
+
+(def "charLParen"
+  (var "nat40"))
+
+(def "charRParen"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat1")))
+
+(def "charStar"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat2")))
+
+(def "charPlus"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat3")))
+
+(def "charComma"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat4")))
+
+(def "charMinus"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat5")))
+
+(def "charDot"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat6")))
+
+(def "charSlash"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat7")))
+
+(def "charColon"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat8")))
+
+(def "charSemicolon"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat9")))
+
+(def "charLt"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat0")))
+
+(def "charEquals"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat1")))
+
+(def "charGt"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat2")))
+
+(def "charQuestion"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat3")))
+
+(def "charAt"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat4")))
+
+(def "charLBracket"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat1")))
+
+(def "charBackslash"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat2")))
+
+(def "charRBracket"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat3")))
+
+(def "charCaret"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat4")))
+
+(def "charUnderscore"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat5")))
+
+(def "charBacktick"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat6")))
+
+(def "charLBrace"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat23")))
+
+(def "charPipe"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat24")))
+
+(def "charRBrace"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat25")))
+
+(def "charTilde"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat26")))
+
+(def "charNewline"
+  (var "nat10"))
+
+(def "charTab"
+  (var "nat9"))
+
+(def "charCR"
+  (app
+    (app
+      (var "add")
+      (var "nat10"))
+    (var "nat3")))
+
+(def "char0"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat8")))
+
+(def "char1"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat9")))
+
+(def "char2"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat0")))
+
+(def "char3"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat1")))
+
+(def "char4"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat2")))
+
+(def "char5"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat3")))
+
+(def "char6"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat4")))
+
+(def "char7"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat5")))
+
+(def "char8"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat6")))
+
+(def "char9"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat7")))
+
+(def "charA"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat5")))
+
+(def "charB"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat6")))
+
+(def "charC"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat7")))
+
+(def "charD"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat8")))
+
+(def "charE"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat9")))
+
+(def "charF"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat0")))
+
+(def "charG"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat1")))
+
+(def "charH"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat2")))
+
+(def "charI"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat3")))
+
+(def "charJ"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat4")))
+
+(def "charK"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat5")))
+
+(def "charL"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat6")))
+
+(def "charM"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat7")))
+
+(def "charN"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat8")))
+
+(def "charO"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat9")))
+
+(def "charP"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat0")))
+
+(def "charQ"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat1")))
+
+(def "charR"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat2")))
+
+(def "charS"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat3")))
+
+(def "charT"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat4")))
+
+(def "charU"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat5")))
+
+(def "charV"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat6")))
+
+(def "charW"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat7")))
+
+(def "charX"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat8")))
+
+(def "charY"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat9")))
+
+(def "charZ"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat0")))
+
+(def "charLowerA"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat7")))
+
+(def "charLowerB"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat8")))
+
+(def "charLowerC"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat9")))
+
+(def "charLowerD"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat0")))
+
+(def "charLowerE"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat1")))
+
+(def "charLowerF"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat2")))
+
+(def "charLowerG"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat3")))
+
+(def "charLowerH"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat4")))
+
+(def "charLowerI"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat5")))
+
+(def "charLowerJ"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat6")))
+
+(def "charLowerK"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat7")))
+
+(def "charLowerL"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat8")))
+
+(def "charLowerM"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat9")))
+
+(def "charLowerN"
+  (app
+    (app
+      (var "add")
+      (var "nat100"))
+    (var "nat10")))
+
+(def "charLowerO"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat10")))
+    (var "nat1")))
+
+(def "charLowerP"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat10")))
+    (var "nat2")))
+
+(def "charLowerQ"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat10")))
+    (var "nat3")))
+
+(def "charLowerR"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat10")))
+    (var "nat4")))
+
+(def "charLowerS"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat10")))
+    (var "nat5")))
+
+(def "charLowerT"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat10")))
+    (var "nat6")))
+
+(def "charLowerU"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat10")))
+    (var "nat7")))
+
+(def "charLowerV"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat10")))
+    (var "nat8")))
+
+(def "charLowerW"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat10")))
+    (var "nat9")))
+
+(def "charLowerX"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat20")))
+    (var "nat0")))
+
+(def "charLowerY"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat20")))
+    (var "nat1")))
+
+(def "charLowerZ"
+  (app
+    (app
+      (var "add")
+      (app
+        (app
+          (var "add")
+          (var "nat100"))
+        (var "nat20")))
+    (var "nat2")))
+
+(def "charToNat"
+  (lam "ch"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (app
+              (var "eqChar")
+              (var "ch"))
+            (var "char0")))
+        (var "nat0"))
+      (app
+        (app
+          (app
+            (var "if")
+            (app
+              (app
+                (var "eqChar")
+                (var "ch"))
+              (var "char1")))
+          (var "nat1"))
+        (app
+          (app
+            (app
+              (var "if")
+              (app
+                (app
+                  (var "eqChar")
+                  (var "ch"))
+                (var "char2")))
+            (var "nat2"))
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (app
+                    (var "eqChar")
+                    (var "ch"))
+                  (var "char3")))
+              (var "nat3"))
+            (app
+              (app
+                (app
+                  (var "if")
+                  (app
+                    (app
+                      (var "eqChar")
+                      (var "ch"))
+                    (var "char4")))
+                (var "nat4"))
+              (app
+                (app
+                  (app
+                    (var "if")
+                    (app
+                      (app
+                        (var "eqChar")
+                        (var "ch"))
+                      (var "char5")))
+                  (var "nat5"))
+                (app
+                  (app
+                    (app
+                      (var "if")
+                      (app
+                        (app
+                          (var "eqChar")
+                          (var "ch"))
+                        (var "char6")))
+                    (var "nat6"))
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (app
+                            (var "eqChar")
+                            (var "ch"))
+                          (var "char7")))
+                      (var "nat7"))
+                    (app
+                      (app
+                        (app
+                          (var "if")
+                          (app
+                            (app
+                              (var "eqChar")
+                              (var "ch"))
+                            (var "char8")))
+                        (var "nat8"))
+                      (app
+                        (app
+                          (app
+                            (var "if")
+                            (app
+                              (app
+                                (var "eqChar")
+                                (var "ch"))
+                              (var "char9")))
+                          (var "nat9"))
+                        (var "nat0")))))))))))))
+
+(def "natToChar"
+  (lam "n"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (app
+              (var "eqNat")
+              (var "n"))
+            (var "nat0")))
+        (var "char0"))
+      (app
+        (app
+          (app
+            (var "if")
+            (app
+              (app
+                (var "eqNat")
+                (var "n"))
+              (var "nat1")))
+          (var "char1"))
+        (app
+          (app
+            (app
+              (var "if")
+              (app
+                (app
+                  (var "eqNat")
+                  (var "n"))
+                (var "nat2")))
+            (var "char2"))
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (app
+                    (var "eqNat")
+                    (var "n"))
+                  (var "nat3")))
+              (var "char3"))
+            (app
+              (app
+                (app
+                  (var "if")
+                  (app
+                    (app
+                      (var "eqNat")
+                      (var "n"))
+                    (var "nat4")))
+                (var "char4"))
+              (app
+                (app
+                  (app
+                    (var "if")
+                    (app
+                      (app
+                        (var "eqNat")
+                        (var "n"))
+                      (var "nat5")))
+                  (var "char5"))
+                (app
+                  (app
+                    (app
+                      (var "if")
+                      (app
+                        (app
+                          (var "eqNat")
+                          (var "n"))
+                        (var "nat6")))
+                    (var "char6"))
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (app
+                            (var "eqNat")
+                            (var "n"))
+                          (var "nat7")))
+                      (var "char7"))
+                    (app
+                      (app
+                        (app
+                          (var "if")
+                          (app
+                            (app
+                              (var "eqNat")
+                              (var "n"))
+                            (var "nat8")))
+                        (var "char8"))
+                      (app
+                        (app
+                          (app
+                            (var "if")
+                            (app
+                              (app
+                                (var "eqNat")
+                                (var "n"))
+                              (var "nat9")))
+                          (var "char9"))
+                        (var "char0")))))))))))))
+
+(def "parseNat"
+  (lam "str"
+    (app
+      (app
+        (app
+          (var "foldl")
+          (lam "acc"
+            (lam "digitChar"
+              (app
+                (app
+                  (var "add")
+                  (app
+                    (app
+                      (var "mul")
+                      (var "acc"))
+                    (var "nat10")))
+                (app
+                  (var "charToNat")
+                  (var "digitChar"))))))
+        (var "zero"))
+      (var "str"))))
+
+(def "natToString"
+  (lam "n"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isZero")
+            (var "n")))
+        (app
+          (app
+            (var "cons")
+            (var "char0"))
+          (var "nil")))
+      (app
+        (lam "digits"
+          (app
+            (app
+              (var "digits")
+              (var "n"))
+            (var "nil")))
+        (app
+          (var "fix")
+          (lam "rec"
+            (lam "num"
+              (lam "acc"
+                (app
+                  (app
+                    (app
+                      (var "if")
+                      (app
+                        (var "isZero")
+                        (var "num")))
+                    (var "acc"))
+                  (app
+                    (lam "quotient"
+                      (app
+                        (lam "remainder"
+                          (app
+                            (app
+                              (var "rec")
+                              (var "quotient"))
+                            (app
+                              (app
+                                (var "cons")
+                                (app
+                                  (var "natToChar")
+                                  (var "remainder")))
+                              (var "acc"))))
+                        (app
+                          (app
+                            (var "mod")
+                            (var "num"))
+                          (var "nat10"))))
+                    (app
+                      (app
+                        (var "div")
+                        (var "num"))
+                      (var "nat10"))))))))))))
+
+(def "isDigit"
+  (lam "ch"
+    (app
+      (app
+        (var "and")
+        (app
+          (app
+            (var "leNat")
+            (var "char0"))
+          (var "ch")))
+      (app
+        (app
+          (var "leNat")
+          (var "ch"))
+        (var "char9")))))
+
+(def "isLower"
+  (lam "ch"
+    (app
+      (app
+        (var "and")
+        (app
+          (app
+            (var "leNat")
+            (var "charLowerA"))
+          (var "ch")))
+      (app
+        (app
+          (var "leNat")
+          (var "ch"))
+        (var "charLowerZ")))))
+
+(def "isUpper"
+  (lam "ch"
+    (app
+      (app
+        (var "and")
+        (app
+          (app
+            (var "leNat")
+            (var "charA"))
+          (var "ch")))
+      (app
+        (app
+          (var "leNat")
+          (var "ch"))
+        (var "charZ")))))
+
+(def "isAlpha"
+  (lam "ch"
+    (app
+      (app
+        (var "or")
+        (app
+          (var "isLower")
+          (var "ch")))
+      (app
+        (var "isUpper")
+        (var "ch")))))
+
+(def "isAlphaNum"
+  (lam "ch"
+    (app
+      (app
+        (var "or")
+        (app
+          (var "isAlpha")
+          (var "ch")))
+      (app
+        (var "isDigit")
+        (var "ch")))))
+
+(def "isSpace"
+  (lam "ch"
+    (app
+      (app
+        (var "or")
+        (app
+          (app
+            (var "eqNat")
+            (var "ch"))
+          (var "charSpace")))
+      (app
+        (app
+          (var "or")
+          (app
+            (app
+              (var "eqNat")
+              (var "ch"))
+            (var "charTab")))
+        (app
+          (app
+            (var "or")
+            (app
+              (app
+                (var "eqNat")
+                (var "ch"))
+              (var "charNewline")))
+          (app
+            (app
+              (var "eqNat")
+              (var "ch"))
+            (var "charCR")))))))
+
+(def "strLambda"
+  (app
+    (app
+      (var "cons")
+      (var "charBackslash"))
+    (var "nil")))
+
+(def "strDot"
+  (app
+    (app
+      (var "cons")
+      (var "charDot"))
+    (var "nil")))
+
+(def "strLParen"
+  (app
+    (app
+      (var "cons")
+      (var "charLParen"))
+    (var "nil")))
+
+(def "strRParen"
+  (app
+    (app
+      (var "cons")
+      (var "charRParen"))
+    (var "nil")))
+

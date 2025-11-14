@@ -1,0 +1,25 @@
+# combinator.ulc
+# Combinator library
+
+# Identity combinator
+def I = \x.x
+
+# K combinator
+def K = \x.\y.x
+
+# S combinator
+def S = \x.\y.\z.x z (y z)
+
+# Y combinator (lazy evaluation)
+def Y = \f.(\x.f (x x)) (\x. f (x x))
+
+# Z combinator
+def Z = \f.(\x.f (\v.x x v)) (\x.f (\v.x x v))
+
+def fix = Z
+
+# B combinator
+def compose = \f.\g.\x.f (g x)
+
+# flip combinator
+def flip = \f.\x.\y.f y x

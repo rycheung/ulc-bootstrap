@@ -1,0 +1,511 @@
+(def "zero"
+  (lam "s"
+    (lam "z"
+      (var "z"))))
+
+(def "succ"
+  (lam "n"
+    (lam "s"
+      (lam "z"
+        (app
+          (var "s")
+          (var "n"))))))
+
+(def "isZero"
+  (lam "n"
+    (app
+      (app
+        (var "n")
+        (lam "pred"
+          (var "false")))
+      (var "true"))))
+
+(def "pred"
+  (lam "n"
+    (app
+      (app
+        (var "n")
+        (lam "p"
+          (var "p")))
+      (var "zero"))))
+
+(def "add"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "a"
+        (lam "b"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isZero")
+                  (var "a")))
+              (var "b"))
+            (app
+              (app
+                (var "rec")
+                (app
+                  (var "pred")
+                  (var "a")))
+              (app
+                (var "succ")
+                (var "b")))))))))
+
+(def "mul"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "a"
+        (lam "b"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isZero")
+                  (var "a")))
+              (var "zero"))
+            (app
+              (app
+                (var "add")
+                (var "b"))
+              (app
+                (app
+                  (var "rec")
+                  (app
+                    (var "pred")
+                    (var "a")))
+                (var "b")))))))))
+
+(def "sub"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "a"
+        (lam "b"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isZero")
+                  (var "b")))
+              (var "a"))
+            (app
+              (app
+                (var "rec")
+                (app
+                  (var "pred")
+                  (var "a")))
+              (app
+                (var "pred")
+                (var "b")))))))))
+
+(def "eqNat"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "a"
+        (lam "b"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isZero")
+                  (var "a")))
+              (app
+                (var "isZero")
+                (var "b")))
+            (app
+              (app
+                (app
+                  (var "if")
+                  (app
+                    (var "isZero")
+                    (var "b")))
+                (var "false"))
+              (app
+                (app
+                  (var "rec")
+                  (app
+                    (var "pred")
+                    (var "a")))
+                (app
+                  (var "pred")
+                  (var "b"))))))))))
+
+(def "leNat"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "a"
+        (lam "b"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isZero")
+                  (var "a")))
+              (var "true"))
+            (app
+              (app
+                (app
+                  (var "if")
+                  (app
+                    (var "isZero")
+                    (var "b")))
+                (var "false"))
+              (app
+                (app
+                  (var "rec")
+                  (app
+                    (var "pred")
+                    (var "a")))
+                (app
+                  (var "pred")
+                  (var "b"))))))))))
+
+(def "ltNat"
+  (lam "a"
+    (lam "b"
+      (app
+        (app
+          (var "and")
+          (app
+            (app
+              (var "leNat")
+              (var "a"))
+            (var "b")))
+        (app
+          (var "not")
+          (app
+            (app
+              (var "eqNat")
+              (var "a"))
+            (var "b")))))))
+
+(def "gtNat"
+  (lam "a"
+    (lam "b"
+      (app
+        (var "not")
+        (app
+          (app
+            (var "leNat")
+            (var "a"))
+          (var "b"))))))
+
+(def "geNat"
+  (lam "a"
+    (lam "b"
+      (app
+        (app
+          (var "or")
+          (app
+            (app
+              (var "gtNat")
+              (var "a"))
+            (var "b")))
+        (app
+          (app
+            (var "eqNat")
+            (var "a"))
+          (var "b"))))))
+
+(def "div"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "a"
+        (lam "b"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (app
+                    (var "ltNat")
+                    (var "a"))
+                  (var "b")))
+              (var "nat0"))
+            (app
+              (app
+                (app
+                  (var "if")
+                  (app
+                    (app
+                      (var "eqNat")
+                      (var "a"))
+                    (var "b")))
+                (var "nat1"))
+              (app
+                (var "succ")
+                (app
+                  (app
+                    (var "rec")
+                    (app
+                      (app
+                        (var "sub")
+                        (var "a"))
+                      (var "b")))
+                  (var "b"))))))))))
+
+(def "mod"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "a"
+        (lam "b"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (app
+                    (var "ltNat")
+                    (var "a"))
+                  (var "b")))
+              (var "a"))
+            (app
+              (app
+                (app
+                  (var "if")
+                  (app
+                    (app
+                      (var "eqNat")
+                      (var "a"))
+                    (var "b")))
+                (var "nat0"))
+              (app
+                (app
+                  (var "rec")
+                  (app
+                    (app
+                      (var "sub")
+                      (var "a"))
+                    (var "b")))
+                (var "b")))))))))
+
+(def "max"
+  (lam "a"
+    (lam "b"
+      (app
+        (app
+          (app
+            (var "if")
+            (app
+              (app
+                (var "gtNat")
+                (var "a"))
+              (var "b")))
+          (var "a"))
+        (var "b")))))
+
+(def "min"
+  (lam "a"
+    (lam "b"
+      (app
+        (app
+          (app
+            (var "if")
+            (app
+              (app
+                (var "ltNat")
+                (var "a"))
+              (var "b")))
+          (var "a"))
+        (var "b")))))
+
+(def "nat0"
+  (var "zero"))
+
+(def "nat1"
+  (app
+    (var "succ")
+    (var "nat0")))
+
+(def "nat2"
+  (app
+    (var "succ")
+    (var "nat1")))
+
+(def "nat3"
+  (app
+    (var "succ")
+    (var "nat2")))
+
+(def "nat4"
+  (app
+    (var "succ")
+    (var "nat3")))
+
+(def "nat5"
+  (app
+    (var "succ")
+    (var "nat4")))
+
+(def "nat6"
+  (app
+    (var "succ")
+    (var "nat5")))
+
+(def "nat7"
+  (app
+    (var "succ")
+    (var "nat6")))
+
+(def "nat8"
+  (app
+    (var "succ")
+    (var "nat7")))
+
+(def "nat9"
+  (app
+    (var "succ")
+    (var "nat8")))
+
+(def "nat10"
+  (app
+    (var "succ")
+    (var "nat9")))
+
+(def "nat20"
+  (app
+    (app
+      (var "add")
+      (var "nat10"))
+    (var "nat10")))
+
+(def "nat30"
+  (app
+    (app
+      (var "add")
+      (var "nat20"))
+    (var "nat10")))
+
+(def "nat40"
+  (app
+    (app
+      (var "add")
+      (var "nat30"))
+    (var "nat10")))
+
+(def "nat50"
+  (app
+    (app
+      (var "add")
+      (var "nat40"))
+    (var "nat10")))
+
+(def "nat60"
+  (app
+    (app
+      (var "add")
+      (var "nat50"))
+    (var "nat10")))
+
+(def "nat70"
+  (app
+    (app
+      (var "add")
+      (var "nat60"))
+    (var "nat10")))
+
+(def "nat80"
+  (app
+    (app
+      (var "add")
+      (var "nat70"))
+    (var "nat10")))
+
+(def "nat90"
+  (app
+    (app
+      (var "add")
+      (var "nat80"))
+    (var "nat10")))
+
+(def "nat100"
+  (app
+    (app
+      (var "add")
+      (var "nat90"))
+    (var "nat10")))
+
+(def "nat11"
+  (app
+    (var "succ")
+    (var "nat10")))
+
+(def "nat12"
+  (app
+    (var "succ")
+    (var "nat11")))
+
+(def "nat13"
+  (app
+    (var "succ")
+    (var "nat12")))
+
+(def "nat14"
+  (app
+    (var "succ")
+    (var "nat13")))
+
+(def "nat15"
+  (app
+    (var "succ")
+    (var "nat14")))
+
+(def "nat16"
+  (app
+    (var "succ")
+    (var "nat15")))
+
+(def "nat17"
+  (app
+    (var "succ")
+    (var "nat16")))
+
+(def "nat18"
+  (app
+    (var "succ")
+    (var "nat17")))
+
+(def "nat19"
+  (app
+    (var "succ")
+    (var "nat18")))
+
+(def "nat23"
+  (app
+    (app
+      (var "add")
+      (var "nat20"))
+    (var "nat3")))
+
+(def "nat24"
+  (app
+    (app
+      (var "add")
+      (var "nat20"))
+    (var "nat4")))
+
+(def "nat25"
+  (app
+    (app
+      (var "add")
+      (var "nat20"))
+    (var "nat5")))
+
+(def "nat26"
+  (app
+    (app
+      (var "add")
+      (var "nat20"))
+    (var "nat6")))
+

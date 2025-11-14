@@ -1,0 +1,52 @@
+(def "joinStrings"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "strings"
+        (app
+          (app
+            (app
+              (var "if")
+              (app
+                (var "isEmpty")
+                (var "strings")))
+            (var "nil"))
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isEmpty")
+                  (app
+                    (var "tail")
+                    (var "strings"))))
+              (app
+                (var "head")
+                (var "strings")))
+            (app
+              (app
+                (var "append")
+                (app
+                  (var "head")
+                  (var "strings")))
+              (app
+                (app
+                  (var "cons")
+                  (var "charSpace"))
+                (app
+                  (var "rec")
+                  (app
+                    (var "tail")
+                    (var "strings")))))))))))
+
+(def "main"
+  (lam "args"
+    (app
+      (lam "reversed"
+        (app
+          (var "joinStrings")
+          (var "reversed")))
+      (app
+        (var "reverse")
+        (var "args")))))
+

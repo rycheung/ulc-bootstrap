@@ -1,0 +1,38 @@
+(def "pair"
+  (lam "a"
+    (lam "b"
+      (lam "f"
+        (app
+          (app
+            (var "f")
+            (var "a"))
+          (var "b"))))))
+
+(def "fst"
+  (lam "p"
+    (app
+      (var "p")
+      (lam "a"
+        (lam "b"
+          (var "a"))))))
+
+(def "snd"
+  (lam "p"
+    (app
+      (var "p")
+      (lam "a"
+        (lam "b"
+          (var "b"))))))
+
+(def "swap"
+  (lam "p"
+    (app
+      (var "p")
+      (lam "a"
+        (lam "b"
+          (app
+            (app
+              (var "pair")
+              (var "b"))
+            (var "a")))))))
+

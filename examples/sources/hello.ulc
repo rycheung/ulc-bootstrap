@@ -1,0 +1,13 @@
+# hello.ulc
+# Hello World program
+
+def strHello = cons charH (cons charLowerE (cons charLowerL (cons charLowerL (cons charLowerO nil))))
+def strWorld = cons charW (cons charLowerO (cons charLowerR (cons charLowerL (cons charLowerD nil))))
+def strExclaim = cons charExclaim nil
+
+def helloWorld = append strHello 
+                  (cons charSpace
+                    (append strWorld strExclaim))
+
+def main = \args.helloWorld
+

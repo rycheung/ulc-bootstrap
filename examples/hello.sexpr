@@ -1,0 +1,72 @@
+(def "strHello"
+  (app
+    (app
+      (var "cons")
+      (var "charH"))
+    (app
+      (app
+        (var "cons")
+        (var "charLowerE"))
+      (app
+        (app
+          (var "cons")
+          (var "charLowerL"))
+        (app
+          (app
+            (var "cons")
+            (var "charLowerL"))
+          (app
+            (app
+              (var "cons")
+              (var "charLowerO"))
+            (var "nil")))))))
+
+(def "strWorld"
+  (app
+    (app
+      (var "cons")
+      (var "charW"))
+    (app
+      (app
+        (var "cons")
+        (var "charLowerO"))
+      (app
+        (app
+          (var "cons")
+          (var "charLowerR"))
+        (app
+          (app
+            (var "cons")
+            (var "charLowerL"))
+          (app
+            (app
+              (var "cons")
+              (var "charLowerD"))
+            (var "nil")))))))
+
+(def "strExclaim"
+  (app
+    (app
+      (var "cons")
+      (var "charExclaim"))
+    (var "nil")))
+
+(def "helloWorld"
+  (app
+    (app
+      (var "append")
+      (var "strHello"))
+    (app
+      (app
+        (var "cons")
+        (var "charSpace"))
+      (app
+        (app
+          (var "append")
+          (var "strWorld"))
+        (var "strExclaim")))))
+
+(def "main"
+  (lam "args"
+    (var "helloWorld")))
+

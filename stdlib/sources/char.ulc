@@ -1,0 +1,203 @@
+# char.ulc
+# Char and String operations
+
+def char = \n.n
+
+def eqChar = eqNat
+
+# String is a list of char
+def emptyString = nil
+
+def stringCons = cons
+
+def stringAppend = append
+
+def stringLength = length
+
+def stringEq = fix (\rec.\s1.\s2.
+  s1
+    (\h1.\t1.
+      s2
+        (\h2.\t2.and (eqChar h1 h2) (rec t1 t2))
+        false)
+    (isEmpty s2))
+
+# ASCII constants
+def charSpace = add nat30 nat2
+def charExclaim = add nat30 nat3
+def charQuote = add nat30 nat4
+def charHash = add nat30 nat5
+def charDollar = add nat30 nat6
+def charPercent = add nat30 nat7
+def charAmp = add nat30 nat8
+def charSingleQuote = add nat30 nat9
+def charLParen = nat40
+def charRParen = add nat40 nat1
+def charStar = add nat40 nat2
+def charPlus = add nat40 nat3
+def charComma = add nat40 nat4
+def charMinus = add nat40 nat5
+def charDot = add nat40 nat6
+def charSlash = add nat40 nat7
+def charColon = add nat50 nat8
+def charSemicolon = add nat50 nat9
+def charLt = add nat60 nat0
+def charEquals = add nat60 nat1
+def charGt = add nat60 nat2
+def charQuestion = add nat60 nat3
+def charAt = add nat60 nat4
+def charLBracket = add nat90 nat1
+def charBackslash = add nat90 nat2
+def charRBracket = add nat90 nat3
+def charCaret = add nat90 nat4
+def charUnderscore = add nat90 nat5
+def charBacktick = add nat90 nat6
+def charLBrace = add nat100 nat23
+def charPipe = add nat100 nat24
+def charRBrace = add nat100 nat25
+def charTilde = add nat100 nat26
+def charNewline = nat10
+def charTab = nat9
+def charCR = add nat10 nat3
+
+# Digits '0'-'9' (ASCII 48-57)
+def char0 = add nat40 nat8
+def char1 = add nat40 nat9
+def char2 = add nat50 nat0
+def char3 = add nat50 nat1
+def char4 = add nat50 nat2
+def char5 = add nat50 nat3
+def char6 = add nat50 nat4
+def char7 = add nat50 nat5
+def char8 = add nat50 nat6
+def char9 = add nat50 nat7
+
+# Uppercase letters A-Z (ASCII 65-90)
+def charA = add nat60 nat5
+def charB = add nat60 nat6
+def charC = add nat60 nat7
+def charD = add nat60 nat8
+def charE = add nat60 nat9
+def charF = add nat70 nat0
+def charG = add nat70 nat1
+def charH = add nat70 nat2
+def charI = add nat70 nat3
+def charJ = add nat70 nat4
+def charK = add nat70 nat5
+def charL = add nat70 nat6
+def charM = add nat70 nat7
+def charN = add nat70 nat8
+def charO = add nat70 nat9
+def charP = add nat80 nat0
+def charQ = add nat80 nat1
+def charR = add nat80 nat2
+def charS = add nat80 nat3
+def charT = add nat80 nat4
+def charU = add nat80 nat5
+def charV = add nat80 nat6
+def charW = add nat80 nat7
+def charX = add nat80 nat8
+def charY = add nat80 nat9
+def charZ = add nat90 nat0
+
+# Lowercase letters a-z (ASCII 97-122)
+def charLowerA = add nat90 nat7
+def charLowerB = add nat90 nat8
+def charLowerC = add nat90 nat9
+def charLowerD = add nat100 nat0
+def charLowerE = add nat100 nat1
+def charLowerF = add nat100 nat2
+def charLowerG = add nat100 nat3
+def charLowerH = add nat100 nat4
+def charLowerI = add nat100 nat5
+def charLowerJ = add nat100 nat6
+def charLowerK = add nat100 nat7
+def charLowerL = add nat100 nat8
+def charLowerM = add nat100 nat9
+def charLowerN = add nat100 nat10
+def charLowerO = add (add nat100 nat10) nat1
+def charLowerP = add (add nat100 nat10) nat2
+def charLowerQ = add (add nat100 nat10) nat3
+def charLowerR = add (add nat100 nat10) nat4
+def charLowerS = add (add nat100 nat10) nat5
+def charLowerT = add (add nat100 nat10) nat6
+def charLowerU = add (add nat100 nat10) nat7
+def charLowerV = add (add nat100 nat10) nat8
+def charLowerW = add (add nat100 nat10) nat9
+def charLowerX = add (add nat100 nat20) nat0
+def charLowerY = add (add nat100 nat20) nat1
+def charLowerZ = add (add nat100 nat20) nat2
+
+def charToNat = \ch.
+  if (eqChar ch char0) nat0
+  (if (eqChar ch char1) nat1
+  (if (eqChar ch char2) nat2
+  (if (eqChar ch char3) nat3
+  (if (eqChar ch char4) nat4
+  (if (eqChar ch char5) nat5
+  (if (eqChar ch char6) nat6
+  (if (eqChar ch char7) nat7
+  (if (eqChar ch char8) nat8
+  (if (eqChar ch char9) nat9
+  nat0)))))))))
+
+def natToChar = \n.
+  if (eqNat n nat0) char0
+  (if (eqNat n nat1) char1
+  (if (eqNat n nat2) char2
+  (if (eqNat n nat3) char3
+  (if (eqNat n nat4) char4
+  (if (eqNat n nat5) char5
+  (if (eqNat n nat6) char6
+  (if (eqNat n nat7) char7
+  (if (eqNat n nat8) char8
+  (if (eqNat n nat9) char9
+  char0)))))))))
+
+def parseNat = \str.
+  foldl
+    (\acc.\digitChar.
+      add (mul acc nat10) (charToNat digitChar))
+    zero
+    str
+
+def natToString = \n.
+  if (isZero n)
+    (cons char0 nil)
+    (let digits = fix (\rec.\num.\acc.
+      if (isZero num)
+        acc
+        (let quotient = div num nat10 in
+         let remainder = mod num nat10 in
+         rec quotient (cons (natToChar remainder) acc)))
+    in digits n nil)
+
+def isDigit = \ch.
+  and (leNat char0 ch) (leNat ch char9)
+
+def isLower = \ch.
+  and (leNat charLowerA ch) (leNat ch charLowerZ)
+
+def isUpper = \ch.
+  and (leNat charA ch) (leNat ch charZ)
+
+def isAlpha = \ch.
+  or (isLower ch) (isUpper ch)
+
+def isAlphaNum = \ch.
+  or (isAlpha ch) (isDigit ch)
+
+def isSpace = \ch.
+  or 
+  (eqNat ch charSpace)
+  (or
+    (eqNat ch charTab)
+    (or 
+      (eqNat ch charNewline)
+      (eqNat ch charCR)))
+
+# String constants
+def strLambda = cons charBackslash nil
+def strDot = cons charDot nil
+def strLParen = cons charLParen nil
+def strRParen = cons charRParen nil

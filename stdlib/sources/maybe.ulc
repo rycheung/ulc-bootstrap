@@ -1,0 +1,10 @@
+# maybe.ulc
+
+def nothing = \j.\n.n
+def just = \x.\j.\n.j x
+
+def isNothing = \m.m (\x.false) true
+
+def fromMaybe = \default.\m.m (\x.x) default
+
+def mapMaybe = \f.\m.m (\x.just (f x)) nothing

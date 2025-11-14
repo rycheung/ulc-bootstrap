@@ -1,0 +1,65 @@
+(def "true"
+  (lam "t"
+    (lam "f"
+      (var "t"))))
+
+(def "false"
+  (lam "t"
+    (lam "f"
+      (var "f"))))
+
+(def "if"
+  (lam "b"
+    (lam "t"
+      (lam "f"
+        (app
+          (app
+            (var "b")
+            (var "t"))
+          (var "f"))))))
+
+(def "and"
+  (lam "a"
+    (lam "b"
+      (app
+        (app
+          (app
+            (var "if")
+            (var "a"))
+          (var "b"))
+        (var "false")))))
+
+(def "or"
+  (lam "a"
+    (lam "b"
+      (app
+        (app
+          (app
+            (var "if")
+            (var "a"))
+          (var "true"))
+        (var "b")))))
+
+(def "not"
+  (lam "b"
+    (app
+      (app
+        (app
+          (var "if")
+          (var "b"))
+        (var "false"))
+      (var "true"))))
+
+(def "xor"
+  (lam "a"
+    (lam "b"
+      (app
+        (app
+          (app
+            (var "if")
+            (var "a"))
+          (app
+            (var "not")
+            (var "b")))
+        (var "b")))))
+

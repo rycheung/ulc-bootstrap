@@ -1,0 +1,25 @@
+(def "sumNats"
+  (app
+    (app
+      (var "foldl")
+      (var "add"))
+    (var "zero")))
+
+(def "main"
+  (lam "args"
+    (app
+      (lam "numbers"
+        (app
+          (lam "result"
+            (app
+              (var "natToString")
+              (var "result")))
+          (app
+            (var "sumNats")
+            (var "numbers"))))
+      (app
+        (app
+          (var "map")
+          (var "parseNat"))
+        (var "args")))))
+

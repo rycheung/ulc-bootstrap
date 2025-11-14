@@ -1,0 +1,13 @@
+# max.ulc
+# Find the maximum number among command line arguments
+
+def findMax = \numbers.
+  foldl max zero numbers
+
+def main = \args.
+  if (isEmpty args)
+    (cons char0 nil)
+    (let numbers = map parseNat args in
+     let result = findMax numbers in
+     natToString result)
+

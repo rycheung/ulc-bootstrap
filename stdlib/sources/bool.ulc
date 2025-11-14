@@ -1,0 +1,17 @@
+# bool.ulc
+# Boolean type and logical operation
+
+def true = \t. \f. t
+
+def false = \t. \f. f
+
+def if = \b. \t. \f. b t f
+
+def and = \a. \b. if a b false
+
+def or = \a. \b. if a true b
+
+def not = \b. if b false true
+
+def xor = \a. \b. if a (not b) b
+

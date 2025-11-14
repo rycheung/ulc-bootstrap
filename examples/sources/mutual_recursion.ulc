@@ -1,0 +1,22 @@
+# mutual_recursion.ulc
+# Demonstrate mutual recursion: check if a number is even or odd
+
+# Mutually recursive definitions
+def isEven = \n.
+  if (isZero n)
+    true
+    (isOdd (pred n))
+
+def isOdd = \n.
+  if (isZero n)
+    false
+    (isEven (pred n))
+
+def main = \args.
+  if (isEmpty args)
+    (cons charE (cons charR (cons charR (cons charO (cons charR nil)))))
+    (let n = parseNat (head args) in
+     if (isEven n)
+       (cons charE (cons charV (cons charE (cons charN nil))))
+       (cons charO (cons charD (cons charD nil))))
+

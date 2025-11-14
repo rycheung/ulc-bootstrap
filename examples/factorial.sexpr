@@ -1,0 +1,74 @@
+(def "factorial"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "n"
+        (app
+          (app
+            (app
+              (var "if")
+              (app
+                (var "isZero")
+                (var "n")))
+            (app
+              (var "succ")
+              (var "zero")))
+          (app
+            (app
+              (var "mul")
+              (var "n"))
+            (app
+              (var "rec")
+              (app
+                (var "pred")
+                (var "n")))))))))
+
+(def "main"
+  (lam "args"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isEmpty")
+            (var "args")))
+        (app
+          (app
+            (var "cons")
+            (var "charE"))
+          (app
+            (app
+              (var "cons")
+              (var "charR"))
+            (app
+              (app
+                (var "cons")
+                (var "charR"))
+              (app
+                (app
+                  (var "cons")
+                  (var "charO"))
+                (app
+                  (app
+                    (var "cons")
+                    (var "charR"))
+                  (var "nil")))))))
+      (app
+        (lam "inputStr"
+          (app
+            (lam "n"
+              (app
+                (lam "result"
+                  (app
+                    (var "natToString")
+                    (var "result")))
+                (app
+                  (var "factorial")
+                  (var "n"))))
+            (app
+              (var "parseNat")
+              (var "inputStr"))))
+        (app
+          (var "head")
+          (var "args"))))))
+

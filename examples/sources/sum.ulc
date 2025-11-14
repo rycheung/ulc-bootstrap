@@ -1,0 +1,10 @@
+# sum.ulc
+# Calculate the sum of all numbers in command line arguments
+
+def sumNats = foldl add zero
+
+def main = \args.
+  let numbers = map parseNat args in
+  let result = sumNats numbers in
+  natToString result
+

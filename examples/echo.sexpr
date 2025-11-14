@@ -1,0 +1,52 @@
+(def "concatStrings"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "strings"
+        (lam "separator"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isEmpty")
+                  (var "strings")))
+              (var "nil"))
+            (app
+              (app
+                (app
+                  (var "if")
+                  (app
+                    (var "isEmpty")
+                    (app
+                      (var "tail")
+                      (var "strings"))))
+                (app
+                  (var "head")
+                  (var "strings")))
+              (app
+                (app
+                  (var "append")
+                  (app
+                    (var "head")
+                    (var "strings")))
+                (app
+                  (app
+                    (var "append")
+                    (var "separator"))
+                  (app
+                    (app
+                      (var "rec")
+                      (app
+                        (var "tail")
+                        (var "strings")))
+                    (var "separator")))))))))))
+
+(def "main"
+  (lam "args"
+    (app
+      (app
+        (var "concatStrings")
+        (var "args"))
+      (var "charSpace"))))
+

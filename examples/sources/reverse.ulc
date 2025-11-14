@@ -1,0 +1,15 @@
+# reverse.ulc
+# Reverse the order of command line arguments
+
+def joinStrings = fix (\rec.\strings.
+  if (isEmpty strings)
+    nil
+    (if (isEmpty (tail strings))
+      (head strings)
+      (append (head strings) 
+              (cons charSpace (rec (tail strings))))))
+
+def main = \args.
+  let reversed = reverse args in
+  joinStrings reversed
+

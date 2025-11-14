@@ -1,0 +1,40 @@
+(def "findMax"
+  (lam "numbers"
+    (app
+      (app
+        (app
+          (var "foldl")
+          (var "max"))
+        (var "zero"))
+      (var "numbers"))))
+
+(def "main"
+  (lam "args"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isEmpty")
+            (var "args")))
+        (app
+          (app
+            (var "cons")
+            (var "char0"))
+          (var "nil")))
+      (app
+        (lam "numbers"
+          (app
+            (lam "result"
+              (app
+                (var "natToString")
+                (var "result")))
+            (app
+              (var "findMax")
+              (var "numbers"))))
+        (app
+          (app
+            (var "map")
+            (var "parseNat"))
+          (var "args"))))))
+

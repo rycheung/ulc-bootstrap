@@ -1,0 +1,17 @@
+# factorial.ulc
+# Calculate factorial
+
+def factorial = fix (\rec.\n.
+  if (isZero n)
+    (succ zero)
+    (mul n (rec (pred n))))
+
+# Parse the first command line argument as a natural number, calculate factorial, and return result string
+def main = \args.
+  if (isEmpty args)
+    (cons charE (cons charR (cons charR (cons charO (cons charR nil)))))
+    (let inputStr = head args in
+     let n = parseNat inputStr in
+     let result = factorial n in
+     natToString result)
+

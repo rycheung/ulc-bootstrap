@@ -1,0 +1,99 @@
+# list.ulc
+# List type and operations
+
+def nil = \c.\n.n
+def cons = \h.\t.\c.\n.c h t
+
+def isEmpty = \l.l (\h.\t.false) true
+
+def head = \l.l (\h.\t.h) nil
+
+def tail = \l.l (\h.\t.t) nil
+
+def map = fix (\rec.\f.\l.
+  l
+    (\h.\t.cons (f h) (rec f t))
+    nil)
+
+def filter = fix (\rec.\f.\l.
+  l
+    (\h.\t.
+      if (f h)
+        (cons h (rec f t))
+        (rec f t))
+    nil)
+
+def foldl = fix (\rec.\f.\acc.\l.
+  l
+    (\h.\t.rec f (f acc h) t)
+    acc)
+
+def foldr = fix (\rec.\f.\z.\l.
+  l
+    (\h.\t.f h (rec f z t))
+    z)
+
+def append = fix (\rec.\l1.\l2.
+  l1
+    (\h.\t.cons h (rec t l2))
+    l2)
+
+def length = foldl (\acc.\x.succ acc) zero
+
+def reverse = foldl (\acc.\x.cons x acc) nil
+
+def nth = fix (\rec.\n.\l.
+  l
+    (\h.\t.
+      if (isZero n)
+        h
+        (rec (pred n) t))
+    nil)
+
+def take = fix (\rec.\n.\l.
+  if (isZero n)
+    nil
+    (l
+      (\h.\t.cons h (rec (pred n) t))
+      nil))
+
+def drop = fix (\rec.\n.\l.
+  if (isZero n)
+    l
+    (l
+      (\h.\t.rec (pred n) t)
+      nil))
+
+def concat = foldr append nil
+
+def zip = fix (\rec.\l1.\l2.
+  l1
+    (\h1.\t1.
+      l2
+        (\h2.\t2.cons (pair h1 h2) (rec t1 t2))
+        nil)
+    nil)
+
+def find = fix (\rec.\pred.\l.
+  l
+    (\h.\t.
+      if (pred h)
+        (just h)
+        (rec pred t))
+    nothing)
+
+def any = fix (\rec.\pred.\l.
+  l
+    (\h.\t.
+      if (pred h)
+        true
+        (rec pred t))
+    false)
+
+def all = fix (\rec.\pred.\l.
+  l
+    (\h.\t.
+      if (pred h)
+        (rec pred t)
+        false)
+    true)

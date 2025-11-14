@@ -1,0 +1,46 @@
+(def "nothing"
+  (lam "j"
+    (lam "n"
+      (var "n"))))
+
+(def "just"
+  (lam "x"
+    (lam "j"
+      (lam "n"
+        (app
+          (var "j")
+          (var "x"))))))
+
+(def "isNothing"
+  (lam "m"
+    (app
+      (app
+        (var "m")
+        (lam "x"
+          (var "false")))
+      (var "true"))))
+
+(def "fromMaybe"
+  (lam "default"
+    (lam "m"
+      (app
+        (app
+          (var "m")
+          (lam "x"
+            (var "x")))
+        (var "default")))))
+
+(def "mapMaybe"
+  (lam "f"
+    (lam "m"
+      (app
+        (app
+          (var "m")
+          (lam "x"
+            (app
+              (var "just")
+              (app
+                (var "f")
+                (var "x")))))
+        (var "nothing")))))
+

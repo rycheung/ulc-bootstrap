@@ -1,0 +1,14 @@
+# echo.ulc
+# Simple echo program that concatenates command line arguments
+
+# Concatenate a list of strings into a single string
+def concatStrings = fix (\rec.\strings.\separator.
+  if (isEmpty strings)
+    nil
+    (if (isEmpty (tail strings))
+      (head strings)
+      (append (head strings) (append separator (rec (tail strings) separator)))))
+
+def main = \args.
+  concatStrings args charSpace
+

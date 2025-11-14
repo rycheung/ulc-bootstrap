@@ -1,0 +1,18 @@
+# fibonacci.ulc
+# Calculate the nth Fibonacci number
+
+def fibonacci = fix (\rec.\n.
+  if (isZero n)
+    zero
+    (if (isZero (pred n))
+      (succ zero)
+      (add (rec (pred n)) (rec (pred (pred n))))))
+
+def main = \args.
+  if (isEmpty args)
+    (cons charE (cons charR (cons charR (cons charO (cons charR nil)))))
+    (let inputStr = head args in
+     let n = parseNat inputStr in
+     let result = fibonacci n in
+     natToString result)
+

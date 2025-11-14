@@ -1,0 +1,11 @@
+(def "main"
+  (lam "args"
+    (app
+      (lam "len"
+        (app
+          (var "natToString")
+          (var "len")))
+      (app
+        (var "length")
+        (var "args")))))
+

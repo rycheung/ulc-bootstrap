@@ -1,0 +1,7 @@
+# list_length.ulc
+# Calculate the number of command line arguments
+
+def main = \args.
+  let len = length args in
+  natToString len
+

@@ -1,0 +1,107 @@
+(def "isEven"
+  (lam "n"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isZero")
+            (var "n")))
+        (var "true"))
+      (app
+        (var "isOdd")
+        (app
+          (var "pred")
+          (var "n"))))))
+
+(def "isOdd"
+  (lam "n"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isZero")
+            (var "n")))
+        (var "false"))
+      (app
+        (var "isEven")
+        (app
+          (var "pred")
+          (var "n"))))))
+
+(def "main"
+  (lam "args"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isEmpty")
+            (var "args")))
+        (app
+          (app
+            (var "cons")
+            (var "charE"))
+          (app
+            (app
+              (var "cons")
+              (var "charR"))
+            (app
+              (app
+                (var "cons")
+                (var "charR"))
+              (app
+                (app
+                  (var "cons")
+                  (var "charO"))
+                (app
+                  (app
+                    (var "cons")
+                    (var "charR"))
+                  (var "nil")))))))
+      (app
+        (lam "n"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isEven")
+                  (var "n")))
+              (app
+                (app
+                  (var "cons")
+                  (var "charE"))
+                (app
+                  (app
+                    (var "cons")
+                    (var "charV"))
+                  (app
+                    (app
+                      (var "cons")
+                      (var "charE"))
+                    (app
+                      (app
+                        (var "cons")
+                        (var "charN"))
+                      (var "nil"))))))
+            (app
+              (app
+                (var "cons")
+                (var "charO"))
+              (app
+                (app
+                  (var "cons")
+                  (var "charD"))
+                (app
+                  (app
+                    (var "cons")
+                    (var "charD"))
+                  (var "nil"))))))
+        (app
+          (var "parseNat")
+          (app
+            (var "head")
+            (var "args")))))))
+

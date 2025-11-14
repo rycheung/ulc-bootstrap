@@ -1,0 +1,407 @@
+(def "nil"
+  (lam "c"
+    (lam "n"
+      (var "n"))))
+
+(def "cons"
+  (lam "h"
+    (lam "t"
+      (lam "c"
+        (lam "n"
+          (app
+            (app
+              (var "c")
+              (var "h"))
+            (var "t")))))))
+
+(def "isEmpty"
+  (lam "l"
+    (app
+      (app
+        (var "l")
+        (lam "h"
+          (lam "t"
+            (var "false"))))
+      (var "true"))))
+
+(def "head"
+  (lam "l"
+    (app
+      (app
+        (var "l")
+        (lam "h"
+          (lam "t"
+            (var "h"))))
+      (var "nil"))))
+
+(def "tail"
+  (lam "l"
+    (app
+      (app
+        (var "l")
+        (lam "h"
+          (lam "t"
+            (var "t"))))
+      (var "nil"))))
+
+(def "map"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "f"
+        (lam "l"
+          (app
+            (app
+              (var "l")
+              (lam "h"
+                (lam "t"
+                  (app
+                    (app
+                      (var "cons")
+                      (app
+                        (var "f")
+                        (var "h")))
+                    (app
+                      (app
+                        (var "rec")
+                        (var "f"))
+                      (var "t"))))))
+            (var "nil")))))))
+
+(def "filter"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "f"
+        (lam "l"
+          (app
+            (app
+              (var "l")
+              (lam "h"
+                (lam "t"
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (var "f")
+                          (var "h")))
+                      (app
+                        (app
+                          (var "cons")
+                          (var "h"))
+                        (app
+                          (app
+                            (var "rec")
+                            (var "f"))
+                          (var "t"))))
+                    (app
+                      (app
+                        (var "rec")
+                        (var "f"))
+                      (var "t"))))))
+            (var "nil")))))))
+
+(def "foldl"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "f"
+        (lam "acc"
+          (lam "l"
+            (app
+              (app
+                (var "l")
+                (lam "h"
+                  (lam "t"
+                    (app
+                      (app
+                        (app
+                          (var "rec")
+                          (var "f"))
+                        (app
+                          (app
+                            (var "f")
+                            (var "acc"))
+                          (var "h")))
+                      (var "t")))))
+              (var "acc"))))))))
+
+(def "foldr"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "f"
+        (lam "z"
+          (lam "l"
+            (app
+              (app
+                (var "l")
+                (lam "h"
+                  (lam "t"
+                    (app
+                      (app
+                        (var "f")
+                        (var "h"))
+                      (app
+                        (app
+                          (app
+                            (var "rec")
+                            (var "f"))
+                          (var "z"))
+                        (var "t"))))))
+              (var "z"))))))))
+
+(def "append"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "l1"
+        (lam "l2"
+          (app
+            (app
+              (var "l1")
+              (lam "h"
+                (lam "t"
+                  (app
+                    (app
+                      (var "cons")
+                      (var "h"))
+                    (app
+                      (app
+                        (var "rec")
+                        (var "t"))
+                      (var "l2"))))))
+            (var "l2")))))))
+
+(def "length"
+  (app
+    (app
+      (var "foldl")
+      (lam "acc"
+        (lam "x"
+          (app
+            (var "succ")
+            (var "acc")))))
+    (var "zero")))
+
+(def "reverse"
+  (app
+    (app
+      (var "foldl")
+      (lam "acc"
+        (lam "x"
+          (app
+            (app
+              (var "cons")
+              (var "x"))
+            (var "acc")))))
+    (var "nil")))
+
+(def "nth"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "n"
+        (lam "l"
+          (app
+            (app
+              (var "l")
+              (lam "h"
+                (lam "t"
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (var "isZero")
+                          (var "n")))
+                      (var "h"))
+                    (app
+                      (app
+                        (var "rec")
+                        (app
+                          (var "pred")
+                          (var "n")))
+                      (var "t"))))))
+            (var "nil")))))))
+
+(def "take"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "n"
+        (lam "l"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isZero")
+                  (var "n")))
+              (var "nil"))
+            (app
+              (app
+                (var "l")
+                (lam "h"
+                  (lam "t"
+                    (app
+                      (app
+                        (var "cons")
+                        (var "h"))
+                      (app
+                        (app
+                          (var "rec")
+                          (app
+                            (var "pred")
+                            (var "n")))
+                        (var "t"))))))
+              (var "nil"))))))))
+
+(def "drop"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "n"
+        (lam "l"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isZero")
+                  (var "n")))
+              (var "l"))
+            (app
+              (app
+                (var "l")
+                (lam "h"
+                  (lam "t"
+                    (app
+                      (app
+                        (var "rec")
+                        (app
+                          (var "pred")
+                          (var "n")))
+                      (var "t")))))
+              (var "nil"))))))))
+
+(def "concat"
+  (app
+    (app
+      (var "foldr")
+      (var "append"))
+    (var "nil")))
+
+(def "zip"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "l1"
+        (lam "l2"
+          (app
+            (app
+              (var "l1")
+              (lam "h1"
+                (lam "t1"
+                  (app
+                    (app
+                      (var "l2")
+                      (lam "h2"
+                        (lam "t2"
+                          (app
+                            (app
+                              (var "cons")
+                              (app
+                                (app
+                                  (var "pair")
+                                  (var "h1"))
+                                (var "h2")))
+                            (app
+                              (app
+                                (var "rec")
+                                (var "t1"))
+                              (var "t2"))))))
+                    (var "nil")))))
+            (var "nil")))))))
+
+(def "find"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "pred"
+        (lam "l"
+          (app
+            (app
+              (var "l")
+              (lam "h"
+                (lam "t"
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (var "pred")
+                          (var "h")))
+                      (app
+                        (var "just")
+                        (var "h")))
+                    (app
+                      (app
+                        (var "rec")
+                        (var "pred"))
+                      (var "t"))))))
+            (var "nothing")))))))
+
+(def "any"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "pred"
+        (lam "l"
+          (app
+            (app
+              (var "l")
+              (lam "h"
+                (lam "t"
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (var "pred")
+                          (var "h")))
+                      (var "true"))
+                    (app
+                      (app
+                        (var "rec")
+                        (var "pred"))
+                      (var "t"))))))
+            (var "false")))))))
+
+(def "all"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "pred"
+        (lam "l"
+          (app
+            (app
+              (var "l")
+              (lam "h"
+                (lam "t"
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (var "pred")
+                          (var "h")))
+                      (app
+                        (app
+                          (var "rec")
+                          (var "pred"))
+                        (var "t")))
+                    (var "false")))))
+            (var "true")))))))
+

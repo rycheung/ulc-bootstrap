@@ -1,0 +1,99 @@
+# nat.ulc
+# Nat type and arithmetic operations
+
+def zero = \s.\z.z
+def succ = \n.\s.\z.s n
+
+def isZero = \n.n (\pred.false) true
+
+def pred = \n.n (\p.p) zero
+
+def add = fix (\rec.\a.\b.
+  if (isZero a)
+    b
+    (rec (pred a) (succ b)))
+
+def mul = fix (\rec.\a.\b.
+  if (isZero a)
+    zero
+    (add b (rec (pred a) b)))
+
+def sub = fix (\rec.\a.\b.
+  if (isZero b)
+    a
+    (rec (pred a) (pred b)))
+
+def eqNat = fix (\rec.\a.\b.
+  if (isZero a)
+    (isZero b)
+    (if (isZero b)
+      false
+      (rec (pred a) (pred b))))
+
+def leNat = fix (\rec.\a.\b.
+  if (isZero a)
+    true
+    (if (isZero b)
+      false
+      (rec (pred a) (pred b))))
+
+def ltNat = \a.\b.and (leNat a b) (not (eqNat a b))
+
+def gtNat = \a.\b.not (leNat a b)
+
+def geNat = \a.\b.or (gtNat a b) (eqNat a b)
+
+def div = fix (\rec.\a.\b.
+  if (ltNat a b)
+    nat0
+    (if (eqNat a b)
+      nat1
+      (succ (rec (sub a b) b))))
+
+def mod = fix (\rec.\a.\b.
+  if (ltNat a b)
+    a
+    (if (eqNat a b)
+      nat0
+      (rec (sub a b) b)))
+
+def max = \a.\b.if (gtNat a b) a b
+
+def min = \a.\b.if (ltNat a b) a b
+
+def nat0 = zero
+def nat1 = succ nat0
+def nat2 = succ nat1
+def nat3 = succ nat2
+def nat4 = succ nat3
+def nat5 = succ nat4
+def nat6 = succ nat5
+def nat7 = succ nat6
+def nat8 = succ nat7
+def nat9 = succ nat8
+def nat10 = succ nat9
+
+def nat20 = add nat10 nat10
+def nat30 = add nat20 nat10
+def nat40 = add nat30 nat10
+def nat50 = add nat40 nat10
+def nat60 = add nat50 nat10
+def nat70 = add nat60 nat10
+def nat80 = add nat70 nat10
+def nat90 = add nat80 nat10
+def nat100 = add nat90 nat10
+
+# for char definitions
+def nat11 = succ nat10
+def nat12 = succ nat11
+def nat13 = succ nat12
+def nat14 = succ nat13
+def nat15 = succ nat14
+def nat16 = succ nat15
+def nat17 = succ nat16
+def nat18 = succ nat17
+def nat19 = succ nat18
+def nat23 = add nat20 nat3
+def nat24 = add nat20 nat4
+def nat25 = add nat20 nat5
+def nat26 = add nat20 nat6

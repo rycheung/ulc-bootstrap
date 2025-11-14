@@ -1,0 +1,82 @@
+(def "I"
+  (lam "x"
+    (var "x")))
+
+(def "K"
+  (lam "x"
+    (lam "y"
+      (var "x"))))
+
+(def "S"
+  (lam "x"
+    (lam "y"
+      (lam "z"
+        (app
+          (app
+            (var "x")
+            (var "z"))
+          (app
+            (var "y")
+            (var "z")))))))
+
+(def "Y"
+  (lam "f"
+    (app
+      (lam "x"
+        (app
+          (var "f")
+          (app
+            (var "x")
+            (var "x"))))
+      (lam "x"
+        (app
+          (var "f")
+          (app
+            (var "x")
+            (var "x")))))))
+
+(def "Z"
+  (lam "f"
+    (app
+      (lam "x"
+        (app
+          (var "f")
+          (lam "v"
+            (app
+              (app
+                (var "x")
+                (var "x"))
+              (var "v")))))
+      (lam "x"
+        (app
+          (var "f")
+          (lam "v"
+            (app
+              (app
+                (var "x")
+                (var "x"))
+              (var "v"))))))))
+
+(def "fix"
+  (var "Z"))
+
+(def "compose"
+  (lam "f"
+    (lam "g"
+      (lam "x"
+        (app
+          (var "f")
+          (app
+            (var "g")
+            (var "x")))))))
+
+(def "flip"
+  (lam "f"
+    (lam "x"
+      (lam "y"
+        (app
+          (app
+            (var "f")
+            (var "y"))
+          (var "x"))))))
+
