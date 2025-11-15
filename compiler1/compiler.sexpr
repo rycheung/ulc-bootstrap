@@ -1,0 +1,1915 @@
+(def "mkTokLambda"
+  (lam "onLambda"
+    (lam "onDot"
+      (lam "onLParen"
+        (lam "onRParen"
+          (lam "onLet"
+            (lam "onIn"
+              (lam "onEquals"
+                (lam "onDef"
+                  (lam "onIdent"
+                    (var "onLambda")))))))))))
+
+(def "mkTokDot"
+  (lam "onLambda"
+    (lam "onDot"
+      (lam "onLParen"
+        (lam "onRParen"
+          (lam "onLet"
+            (lam "onIn"
+              (lam "onEquals"
+                (lam "onDef"
+                  (lam "onIdent"
+                    (var "onDot")))))))))))
+
+(def "mkTokLParen"
+  (lam "onLambda"
+    (lam "onDot"
+      (lam "onLParen"
+        (lam "onRParen"
+          (lam "onLet"
+            (lam "onIn"
+              (lam "onEquals"
+                (lam "onDef"
+                  (lam "onIdent"
+                    (var "onLParen")))))))))))
+
+(def "mkTokRParen"
+  (lam "onLambda"
+    (lam "onDot"
+      (lam "onLParen"
+        (lam "onRParen"
+          (lam "onLet"
+            (lam "onIn"
+              (lam "onEquals"
+                (lam "onDef"
+                  (lam "onIdent"
+                    (var "onRParen")))))))))))
+
+(def "mkTokLet"
+  (lam "onLambda"
+    (lam "onDot"
+      (lam "onLParen"
+        (lam "onRParen"
+          (lam "onLet"
+            (lam "onIn"
+              (lam "onEquals"
+                (lam "onDef"
+                  (lam "onIdent"
+                    (var "onLet")))))))))))
+
+(def "mkTokIn"
+  (lam "onLambda"
+    (lam "onDot"
+      (lam "onLParen"
+        (lam "onRParen"
+          (lam "onLet"
+            (lam "onIn"
+              (lam "onEquals"
+                (lam "onDef"
+                  (lam "onIdent"
+                    (var "onIn")))))))))))
+
+(def "mkTokEquals"
+  (lam "onLambda"
+    (lam "onDot"
+      (lam "onLParen"
+        (lam "onRParen"
+          (lam "onLet"
+            (lam "onIn"
+              (lam "onEquals"
+                (lam "onDef"
+                  (lam "onIdent"
+                    (var "onEquals")))))))))))
+
+(def "mkTokDef"
+  (lam "onLambda"
+    (lam "onDot"
+      (lam "onLParen"
+        (lam "onRParen"
+          (lam "onLet"
+            (lam "onIn"
+              (lam "onEquals"
+                (lam "onDef"
+                  (lam "onIdent"
+                    (var "onDef")))))))))))
+
+(def "mkTokIdent"
+  (lam "value"
+    (lam "onLambda"
+      (lam "onDot"
+        (lam "onLParen"
+          (lam "onRParen"
+            (lam "onLet"
+              (lam "onIn"
+                (lam "onEquals"
+                  (lam "onDef"
+                    (lam "onIdent"
+                      (app
+                        (var "onIdent")
+                        (var "value")))))))))))))
+
+(def "mkVar"
+  (lam "name"
+    (lam "onVar"
+      (lam "onLam"
+        (lam "onApp"
+          (lam "onLet"
+            (app
+              (var "onVar")
+              (var "name"))))))))
+
+(def "mkLam"
+  (lam "param"
+    (lam "body"
+      (lam "onVar"
+        (lam "onLam"
+          (lam "onApp"
+            (lam "onLet"
+              (app
+                (app
+                  (var "onLam")
+                  (var "param"))
+                (var "body")))))))))
+
+(def "mkApp"
+  (lam "func"
+    (lam "arg"
+      (lam "onVar"
+        (lam "onLam"
+          (lam "onApp"
+            (lam "onLet"
+              (app
+                (app
+                  (var "onApp")
+                  (var "func"))
+                (var "arg")))))))))
+
+(def "mkLet"
+  (lam "name"
+    (lam "value"
+      (lam "body"
+        (lam "onVar"
+          (lam "onLam"
+            (lam "onApp"
+              (lam "onLet"
+                (app
+                  (app
+                    (app
+                      (var "onLet")
+                      (var "name"))
+                    (var "value"))
+                  (var "body"))))))))))
+
+(def "mkDecl"
+  (lam "name"
+    (lam "expr"
+      (app
+        (app
+          (var "pair")
+          (var "name"))
+        (var "expr")))))
+
+(def "declName"
+  (var "fst"))
+
+(def "declExpr"
+  (var "snd"))
+
+(def "kwLet"
+  (app
+    (app
+      (var "cons")
+      (var "charLowerL"))
+    (app
+      (app
+        (var "cons")
+        (var "charLowerE"))
+      (app
+        (app
+          (var "cons")
+          (var "charLowerT"))
+        (var "nil")))))
+
+(def "kwIn"
+  (app
+    (app
+      (var "cons")
+      (var "charLowerI"))
+    (app
+      (app
+        (var "cons")
+        (var "charLowerN"))
+      (var "nil"))))
+
+(def "kwDef"
+  (app
+    (app
+      (var "cons")
+      (var "charLowerD"))
+    (app
+      (app
+        (var "cons")
+        (var "charLowerE"))
+      (app
+        (app
+          (var "cons")
+          (var "charLowerF"))
+        (var "nil")))))
+
+(def "sexpVar"
+  (app
+    (app
+      (var "cons")
+      (var "charLowerV"))
+    (app
+      (app
+        (var "cons")
+        (var "charLowerA"))
+      (app
+        (app
+          (var "cons")
+          (var "charLowerR"))
+        (var "nil")))))
+
+(def "sexpLam"
+  (app
+    (app
+      (var "cons")
+      (var "charLowerL"))
+    (app
+      (app
+        (var "cons")
+        (var "charLowerA"))
+      (app
+        (app
+          (var "cons")
+          (var "charLowerM"))
+        (var "nil")))))
+
+(def "sexpApp"
+  (app
+    (app
+      (var "cons")
+      (var "charLowerA"))
+    (app
+      (app
+        (var "cons")
+        (var "charLowerP"))
+      (app
+        (app
+          (var "cons")
+          (var "charLowerP"))
+        (var "nil")))))
+
+(def "skipWhitespace"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "str"
+        (app
+          (app
+            (app
+              (var "if")
+              (app
+                (var "isEmpty")
+                (var "str")))
+            (var "str"))
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isSpace")
+                  (app
+                    (var "head")
+                    (var "str"))))
+              (app
+                (var "rec")
+                (app
+                  (var "tail")
+                  (var "str"))))
+            (var "str")))))))
+
+(def "skipComment"
+  (lam "str"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isEmpty")
+            (var "str")))
+        (var "str"))
+      (app
+        (app
+          (app
+            (var "if")
+            (app
+              (app
+                (var "eqChar")
+                (app
+                  (var "head")
+                  (var "str")))
+              (var "charHash")))
+          (app
+            (lam "rest"
+              (app
+                (var "skipWhitespace")
+                (app
+                  (var "rest")
+                  (app
+                    (var "tail")
+                    (var "str")))))
+            (app
+              (var "fix")
+              (lam "rec"
+                (lam "s"
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (var "isEmpty")
+                          (var "s")))
+                      (var "s"))
+                    (app
+                      (app
+                        (app
+                          (var "if")
+                          (app
+                            (app
+                              (var "eqChar")
+                              (app
+                                (var "head")
+                                (var "s")))
+                            (var "charNewline")))
+                        (app
+                          (var "tail")
+                          (var "s")))
+                      (app
+                        (var "rec")
+                        (app
+                          (var "tail")
+                          (var "s"))))))))))
+        (var "str")))))
+
+(def "skipSpaceAndComments"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "str"
+        (app
+          (lam "s1"
+            (app
+              (lam "s2"
+                (app
+                  (app
+                    (app
+                      (var "if")
+                      (app
+                        (app
+                          (var "stringEq")
+                          (var "s1"))
+                        (var "s2")))
+                    (var "s1"))
+                  (app
+                    (var "rec")
+                    (var "s2"))))
+              (app
+                (var "skipComment")
+                (var "s1"))))
+          (app
+            (var "skipWhitespace")
+            (var "str")))))))
+
+(def "isIdentStart"
+  (lam "ch"
+    (app
+      (app
+        (var "or")
+        (app
+          (var "isAlpha")
+          (var "ch")))
+      (app
+        (app
+          (var "eqChar")
+          (var "ch"))
+        (var "charUnderscore")))))
+
+(def "isIdentChar"
+  (lam "ch"
+    (app
+      (app
+        (var "or")
+        (app
+          (var "isAlphaNum")
+          (var "ch")))
+      (app
+        (app
+          (var "eqChar")
+          (var "ch"))
+        (var "charUnderscore")))))
+
+(def "readIdent"
+  (lam "str"
+    (app
+      (lam "helper"
+        (app
+          (app
+            (var "helper")
+            (var "str"))
+          (var "nil")))
+      (app
+        (var "fix")
+        (lam "rec"
+          (lam "s"
+            (lam "acc"
+              (app
+                (app
+                  (app
+                    (var "if")
+                    (app
+                      (var "isEmpty")
+                      (var "s")))
+                  (app
+                    (app
+                      (var "pair")
+                      (app
+                        (var "reverse")
+                        (var "acc")))
+                    (var "s")))
+                (app
+                  (app
+                    (app
+                      (var "if")
+                      (app
+                        (var "isIdentChar")
+                        (app
+                          (var "head")
+                          (var "s"))))
+                    (app
+                      (app
+                        (var "rec")
+                        (app
+                          (var "tail")
+                          (var "s")))
+                      (app
+                        (app
+                          (var "cons")
+                          (app
+                            (var "head")
+                            (var "s")))
+                        (var "acc"))))
+                  (app
+                    (app
+                      (var "pair")
+                      (app
+                        (var "reverse")
+                        (var "acc")))
+                    (var "s")))))))))))
+
+(def "tokenize"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "str"
+        (lam "acc"
+          (app
+            (lam "s"
+              (app
+                (app
+                  (app
+                    (var "if")
+                    (app
+                      (var "isEmpty")
+                      (var "s")))
+                  (app
+                    (var "just")
+                    (app
+                      (var "reverse")
+                      (var "acc"))))
+                (app
+                  (lam "ch"
+                    (app
+                      (app
+                        (app
+                          (var "if")
+                          (app
+                            (app
+                              (var "eqChar")
+                              (var "ch"))
+                            (var "charBackslash")))
+                        (app
+                          (app
+                            (var "rec")
+                            (app
+                              (var "tail")
+                              (var "s")))
+                          (app
+                            (app
+                              (var "cons")
+                              (var "mkTokLambda"))
+                            (var "acc"))))
+                      (app
+                        (app
+                          (app
+                            (var "if")
+                            (app
+                              (app
+                                (var "eqChar")
+                                (var "ch"))
+                              (var "charDot")))
+                          (app
+                            (app
+                              (var "rec")
+                              (app
+                                (var "tail")
+                                (var "s")))
+                            (app
+                              (app
+                                (var "cons")
+                                (var "mkTokDot"))
+                              (var "acc"))))
+                        (app
+                          (app
+                            (app
+                              (var "if")
+                              (app
+                                (app
+                                  (var "eqChar")
+                                  (var "ch"))
+                                (var "charLParen")))
+                            (app
+                              (app
+                                (var "rec")
+                                (app
+                                  (var "tail")
+                                  (var "s")))
+                              (app
+                                (app
+                                  (var "cons")
+                                  (var "mkTokLParen"))
+                                (var "acc"))))
+                          (app
+                            (app
+                              (app
+                                (var "if")
+                                (app
+                                  (app
+                                    (var "eqChar")
+                                    (var "ch"))
+                                  (var "charRParen")))
+                              (app
+                                (app
+                                  (var "rec")
+                                  (app
+                                    (var "tail")
+                                    (var "s")))
+                                (app
+                                  (app
+                                    (var "cons")
+                                    (var "mkTokRParen"))
+                                  (var "acc"))))
+                            (app
+                              (app
+                                (app
+                                  (var "if")
+                                  (app
+                                    (app
+                                      (var "eqChar")
+                                      (var "ch"))
+                                    (var "charEquals")))
+                                (app
+                                  (app
+                                    (var "rec")
+                                    (app
+                                      (var "tail")
+                                      (var "s")))
+                                  (app
+                                    (app
+                                      (var "cons")
+                                      (var "mkTokEquals"))
+                                    (var "acc"))))
+                              (app
+                                (app
+                                  (app
+                                    (var "if")
+                                    (app
+                                      (var "isIdentStart")
+                                      (var "ch")))
+                                  (app
+                                    (lam "result"
+                                      (app
+                                        (lam "ident"
+                                          (app
+                                            (lam "rest"
+                                              (app
+                                                (app
+                                                  (app
+                                                    (var "if")
+                                                    (app
+                                                      (app
+                                                        (var "stringEq")
+                                                        (var "ident"))
+                                                      (var "kwLet")))
+                                                  (app
+                                                    (app
+                                                      (var "rec")
+                                                      (var "rest"))
+                                                    (app
+                                                      (app
+                                                        (var "cons")
+                                                        (var "mkTokLet"))
+                                                      (var "acc"))))
+                                                (app
+                                                  (app
+                                                    (app
+                                                      (var "if")
+                                                      (app
+                                                        (app
+                                                          (var "stringEq")
+                                                          (var "ident"))
+                                                        (var "kwIn")))
+                                                    (app
+                                                      (app
+                                                        (var "rec")
+                                                        (var "rest"))
+                                                      (app
+                                                        (app
+                                                          (var "cons")
+                                                          (var "mkTokIn"))
+                                                        (var "acc"))))
+                                                  (app
+                                                    (app
+                                                      (app
+                                                        (var "if")
+                                                        (app
+                                                          (app
+                                                            (var "stringEq")
+                                                            (var "ident"))
+                                                          (var "kwDef")))
+                                                      (app
+                                                        (app
+                                                          (var "rec")
+                                                          (var "rest"))
+                                                        (app
+                                                          (app
+                                                            (var "cons")
+                                                            (var "mkTokDef"))
+                                                          (var "acc"))))
+                                                    (app
+                                                      (app
+                                                        (var "rec")
+                                                        (var "rest"))
+                                                      (app
+                                                        (app
+                                                          (var "cons")
+                                                          (app
+                                                            (var "mkTokIdent")
+                                                            (var "ident")))
+                                                        (var "acc")))))))
+                                            (app
+                                              (var "snd")
+                                              (var "result"))))
+                                        (app
+                                          (var "fst")
+                                          (var "result"))))
+                                    (app
+                                      (var "readIdent")
+                                      (var "s"))))
+                                (var "nothing"))))))))
+                  (app
+                    (var "head")
+                    (var "s")))))
+            (app
+              (var "skipSpaceAndComments")
+              (var "str"))))))))
+
+(def "parseAtom"
+  (lam "tokens"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isEmpty")
+            (var "tokens")))
+        (var "nothing"))
+      (app
+        (lam "tok"
+          (app
+            (lam "rest"
+              (app
+                (app
+                  (app
+                    (app
+                      (app
+                        (app
+                          (app
+                            (app
+                              (app
+                                (var "tok")
+                                (app
+                                  (app
+                                    (app
+                                      (var "if")
+                                      (app
+                                        (var "isEmpty")
+                                        (var "rest")))
+                                    (var "nothing"))
+                                  (app
+                                    (lam "tok2"
+                                      (app
+                                        (app
+                                          (app
+                                            (app
+                                              (app
+                                                (app
+                                                  (app
+                                                    (app
+                                                      (app
+                                                        (var "tok2")
+                                                        (var "nothing"))
+                                                      (var "nothing"))
+                                                    (var "nothing"))
+                                                  (var "nothing"))
+                                                (var "nothing"))
+                                              (var "nothing"))
+                                            (var "nothing"))
+                                          (var "nothing"))
+                                        (lam "param"
+                                          (app
+                                            (lam "rest2"
+                                              (app
+                                                (app
+                                                  (app
+                                                    (var "if")
+                                                    (app
+                                                      (var "isEmpty")
+                                                      (var "rest2")))
+                                                  (var "nothing"))
+                                                (app
+                                                  (lam "tok3"
+                                                    (app
+                                                      (app
+                                                        (app
+                                                          (app
+                                                            (app
+                                                              (app
+                                                                (app
+                                                                  (app
+                                                                    (app
+                                                                      (var "tok3")
+                                                                      (var "nothing"))
+                                                                    (app
+                                                                      (lam "rest3"
+                                                                        (app
+                                                                          (lam "bodyResult"
+                                                                            (app
+                                                                              (app
+                                                                                (app
+                                                                                  (var "if")
+                                                                                  (app
+                                                                                    (var "isNothing")
+                                                                                    (var "bodyResult")))
+                                                                                (var "nothing"))
+                                                                              (app
+                                                                                (lam "bodyPair"
+                                                                                  (app
+                                                                                    (lam "body"
+                                                                                      (app
+                                                                                        (lam "rest4"
+                                                                                          (app
+                                                                                            (var "just")
+                                                                                            (app
+                                                                                              (app
+                                                                                                (var "pair")
+                                                                                                (app
+                                                                                                  (app
+                                                                                                    (var "mkLam")
+                                                                                                    (var "param"))
+                                                                                                  (var "body")))
+                                                                                              (var "rest4"))))
+                                                                                        (app
+                                                                                          (var "snd")
+                                                                                          (var "bodyPair"))))
+                                                                                    (app
+                                                                                      (var "fst")
+                                                                                      (var "bodyPair"))))
+                                                                                (app
+                                                                                  (app
+                                                                                    (var "fromMaybe")
+                                                                                    (var "nil"))
+                                                                                  (var "bodyResult")))))
+                                                                          (app
+                                                                            (var "parseExpr")
+                                                                            (var "rest3"))))
+                                                                      (app
+                                                                        (var "tail")
+                                                                        (var "rest2"))))
+                                                                  (var "nothing"))
+                                                                (var "nothing"))
+                                                              (var "nothing"))
+                                                            (var "nothing"))
+                                                          (var "nothing"))
+                                                        (var "nothing"))
+                                                      (lam "_"
+                                                        (var "nothing"))))
+                                                  (app
+                                                    (var "head")
+                                                    (var "rest2")))))
+                                            (app
+                                              (var "tail")
+                                              (var "rest"))))))
+                                    (app
+                                      (var "head")
+                                      (var "rest")))))
+                              (var "nothing"))
+                            (app
+                              (lam "exprResult"
+                                (app
+                                  (app
+                                    (app
+                                      (var "if")
+                                      (app
+                                        (var "isNothing")
+                                        (var "exprResult")))
+                                    (var "nothing"))
+                                  (app
+                                    (lam "exprPair"
+                                      (app
+                                        (lam "expr"
+                                          (app
+                                            (lam "rest2"
+                                              (app
+                                                (app
+                                                  (app
+                                                    (var "if")
+                                                    (app
+                                                      (var "isEmpty")
+                                                      (var "rest2")))
+                                                  (var "nothing"))
+                                                (app
+                                                  (lam "tok2"
+                                                    (app
+                                                      (app
+                                                        (app
+                                                          (app
+                                                            (app
+                                                              (app
+                                                                (app
+                                                                  (app
+                                                                    (app
+                                                                      (var "tok2")
+                                                                      (var "nothing"))
+                                                                    (var "nothing"))
+                                                                  (var "nothing"))
+                                                                (app
+                                                                  (var "just")
+                                                                  (app
+                                                                    (app
+                                                                      (var "pair")
+                                                                      (var "expr"))
+                                                                    (app
+                                                                      (var "tail")
+                                                                      (var "rest2")))))
+                                                              (var "nothing"))
+                                                            (var "nothing"))
+                                                          (var "nothing"))
+                                                        (var "nothing"))
+                                                      (lam "_"
+                                                        (var "nothing"))))
+                                                  (app
+                                                    (var "head")
+                                                    (var "rest2")))))
+                                            (app
+                                              (var "snd")
+                                              (var "exprPair"))))
+                                        (app
+                                          (var "fst")
+                                          (var "exprPair"))))
+                                    (app
+                                      (app
+                                        (var "fromMaybe")
+                                        (var "nil"))
+                                      (var "exprResult")))))
+                              (app
+                                (var "parseExpr")
+                                (var "rest"))))
+                          (var "nothing"))
+                        (app
+                          (app
+                            (app
+                              (var "if")
+                              (app
+                                (var "isEmpty")
+                                (var "rest")))
+                            (var "nothing"))
+                          (app
+                            (lam "tok2"
+                              (app
+                                (app
+                                  (app
+                                    (app
+                                      (app
+                                        (app
+                                          (app
+                                            (app
+                                              (app
+                                                (var "tok2")
+                                                (var "nothing"))
+                                              (var "nothing"))
+                                            (var "nothing"))
+                                          (var "nothing"))
+                                        (var "nothing"))
+                                      (var "nothing"))
+                                    (var "nothing"))
+                                  (var "nothing"))
+                                (lam "name"
+                                  (app
+                                    (lam "rest2"
+                                      (app
+                                        (app
+                                          (app
+                                            (var "if")
+                                            (app
+                                              (var "isEmpty")
+                                              (var "rest2")))
+                                          (var "nothing"))
+                                        (app
+                                          (lam "tok3"
+                                            (app
+                                              (app
+                                                (app
+                                                  (app
+                                                    (app
+                                                      (app
+                                                        (app
+                                                          (app
+                                                            (app
+                                                              (var "tok3")
+                                                              (var "nothing"))
+                                                            (var "nothing"))
+                                                          (var "nothing"))
+                                                        (var "nothing"))
+                                                      (var "nothing"))
+                                                    (var "nothing"))
+                                                  (app
+                                                    (lam "rest3"
+                                                      (app
+                                                        (lam "valueResult"
+                                                          (app
+                                                            (app
+                                                              (app
+                                                                (var "if")
+                                                                (app
+                                                                  (var "isNothing")
+                                                                  (var "valueResult")))
+                                                              (var "nothing"))
+                                                            (app
+                                                              (lam "valuePair"
+                                                                (app
+                                                                  (lam "value"
+                                                                    (app
+                                                                      (lam "rest4"
+                                                                        (app
+                                                                          (app
+                                                                            (app
+                                                                              (var "if")
+                                                                              (app
+                                                                                (var "isEmpty")
+                                                                                (var "rest4")))
+                                                                            (var "nothing"))
+                                                                          (app
+                                                                            (lam "tok4"
+                                                                              (app
+                                                                                (app
+                                                                                  (app
+                                                                                    (app
+                                                                                      (app
+                                                                                        (app
+                                                                                          (app
+                                                                                            (app
+                                                                                              (app
+                                                                                                (var "tok4")
+                                                                                                (var "nothing"))
+                                                                                              (var "nothing"))
+                                                                                            (var "nothing"))
+                                                                                          (var "nothing"))
+                                                                                        (var "nothing"))
+                                                                                      (app
+                                                                                        (lam "rest5"
+                                                                                          (app
+                                                                                            (lam "bodyResult"
+                                                                                              (app
+                                                                                                (app
+                                                                                                  (app
+                                                                                                    (var "if")
+                                                                                                    (app
+                                                                                                      (var "isNothing")
+                                                                                                      (var "bodyResult")))
+                                                                                                  (var "nothing"))
+                                                                                                (app
+                                                                                                  (lam "bodyPair"
+                                                                                                    (app
+                                                                                                      (lam "body"
+                                                                                                        (app
+                                                                                                          (lam "rest6"
+                                                                                                            (app
+                                                                                                              (var "just")
+                                                                                                              (app
+                                                                                                                (app
+                                                                                                                  (var "pair")
+                                                                                                                  (app
+                                                                                                                    (app
+                                                                                                                      (app
+                                                                                                                        (var "mkLet")
+                                                                                                                        (var "name"))
+                                                                                                                      (var "value"))
+                                                                                                                    (var "body")))
+                                                                                                                (var "rest6"))))
+                                                                                                          (app
+                                                                                                            (var "snd")
+                                                                                                            (var "bodyPair"))))
+                                                                                                      (app
+                                                                                                        (var "fst")
+                                                                                                        (var "bodyPair"))))
+                                                                                                  (app
+                                                                                                    (app
+                                                                                                      (var "fromMaybe")
+                                                                                                      (var "nil"))
+                                                                                                    (var "bodyResult")))))
+                                                                                            (app
+                                                                                              (var "parseExpr")
+                                                                                              (var "rest5"))))
+                                                                                        (app
+                                                                                          (var "tail")
+                                                                                          (var "rest4"))))
+                                                                                    (var "nothing"))
+                                                                                  (var "nothing"))
+                                                                                (lam "_"
+                                                                                  (var "nothing"))))
+                                                                            (app
+                                                                              (var "head")
+                                                                              (var "rest4")))))
+                                                                      (app
+                                                                        (var "snd")
+                                                                        (var "valuePair"))))
+                                                                  (app
+                                                                    (var "fst")
+                                                                    (var "valuePair"))))
+                                                              (app
+                                                                (app
+                                                                  (var "fromMaybe")
+                                                                  (var "nil"))
+                                                                (var "valueResult")))))
+                                                        (app
+                                                          (var "parseExpr")
+                                                          (var "rest3"))))
+                                                    (app
+                                                      (var "tail")
+                                                      (var "rest2"))))
+                                                (var "nothing"))
+                                              (lam "_"
+                                                (var "nothing"))))
+                                          (app
+                                            (var "head")
+                                            (var "rest2")))))
+                                    (app
+                                      (var "tail")
+                                      (var "rest"))))))
+                            (app
+                              (var "head")
+                              (var "rest")))))
+                      (var "nothing"))
+                    (var "nothing"))
+                  (var "nothing"))
+                (lam "name"
+                  (app
+                    (var "just")
+                    (app
+                      (app
+                        (var "pair")
+                        (app
+                          (var "mkVar")
+                          (var "name")))
+                      (var "rest"))))))
+            (app
+              (var "tail")
+              (var "tokens"))))
+        (app
+          (var "head")
+          (var "tokens"))))))
+
+(def "parseExpr"
+  (lam "tokens"
+    (app
+      (lam "firstResult"
+        (app
+          (app
+            (app
+              (var "if")
+              (app
+                (var "isNothing")
+                (var "firstResult")))
+            (var "nothing"))
+          (app
+            (lam "firstPair"
+              (app
+                (lam "first"
+                  (app
+                    (lam "rest"
+                      (app
+                        (lam "helper"
+                          (app
+                            (lam "result"
+                              (app
+                                (var "just")
+                                (var "result")))
+                            (app
+                              (app
+                                (var "helper")
+                                (var "first"))
+                              (var "rest"))))
+                        (app
+                          (var "fix")
+                          (lam "rec"
+                            (lam "acc"
+                              (lam "toks"
+                                (app
+                                  (lam "nextResult"
+                                    (app
+                                      (app
+                                        (app
+                                          (var "if")
+                                          (app
+                                            (var "isNothing")
+                                            (var "nextResult")))
+                                        (app
+                                          (app
+                                            (var "pair")
+                                            (var "acc"))
+                                          (var "toks")))
+                                      (app
+                                        (lam "nextPair"
+                                          (app
+                                            (lam "next"
+                                              (app
+                                                (lam "remaining"
+                                                  (app
+                                                    (app
+                                                      (var "rec")
+                                                      (app
+                                                        (app
+                                                          (var "mkApp")
+                                                          (var "acc"))
+                                                        (var "next")))
+                                                    (var "remaining")))
+                                                (app
+                                                  (var "snd")
+                                                  (var "nextPair"))))
+                                            (app
+                                              (var "fst")
+                                              (var "nextPair"))))
+                                        (app
+                                          (app
+                                            (var "fromMaybe")
+                                            (var "nil"))
+                                          (var "nextResult")))))
+                                  (app
+                                    (var "parseAtom")
+                                    (var "toks")))))))))
+                    (app
+                      (var "snd")
+                      (var "firstPair"))))
+                (app
+                  (var "fst")
+                  (var "firstPair"))))
+            (app
+              (app
+                (var "fromMaybe")
+                (var "nil"))
+              (var "firstResult")))))
+      (app
+        (var "parseAtom")
+        (var "tokens")))))
+
+(def "parseDecl"
+  (lam "tokens"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isEmpty")
+            (var "tokens")))
+        (var "nothing"))
+      (app
+        (lam "tok"
+          (app
+            (lam "rest"
+              (app
+                (app
+                  (app
+                    (app
+                      (app
+                        (app
+                          (app
+                            (app
+                              (app
+                                (var "tok")
+                                (var "nothing"))
+                              (var "nothing"))
+                            (var "nothing"))
+                          (var "nothing"))
+                        (var "nothing"))
+                      (var "nothing"))
+                    (var "nothing"))
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (var "isEmpty")
+                          (var "rest")))
+                      (var "nothing"))
+                    (app
+                      (lam "tok2"
+                        (app
+                          (app
+                            (app
+                              (app
+                                (app
+                                  (app
+                                    (app
+                                      (app
+                                        (app
+                                          (var "tok2")
+                                          (var "nothing"))
+                                        (var "nothing"))
+                                      (var "nothing"))
+                                    (var "nothing"))
+                                  (var "nothing"))
+                                (var "nothing"))
+                              (var "nothing"))
+                            (var "nothing"))
+                          (lam "name"
+                            (app
+                              (lam "rest2"
+                                (app
+                                  (app
+                                    (app
+                                      (var "if")
+                                      (app
+                                        (var "isEmpty")
+                                        (var "rest2")))
+                                    (var "nothing"))
+                                  (app
+                                    (lam "tok3"
+                                      (app
+                                        (app
+                                          (app
+                                            (app
+                                              (app
+                                                (app
+                                                  (app
+                                                    (app
+                                                      (app
+                                                        (var "tok3")
+                                                        (var "nothing"))
+                                                      (var "nothing"))
+                                                    (var "nothing"))
+                                                  (var "nothing"))
+                                                (var "nothing"))
+                                              (var "nothing"))
+                                            (app
+                                              (lam "rest3"
+                                                (app
+                                                  (lam "exprResult"
+                                                    (app
+                                                      (app
+                                                        (app
+                                                          (var "if")
+                                                          (app
+                                                            (var "isNothing")
+                                                            (var "exprResult")))
+                                                        (var "nothing"))
+                                                      (app
+                                                        (lam "exprPair"
+                                                          (app
+                                                            (lam "expr"
+                                                              (app
+                                                                (lam "rest4"
+                                                                  (app
+                                                                    (var "just")
+                                                                    (app
+                                                                      (app
+                                                                        (var "pair")
+                                                                        (app
+                                                                          (app
+                                                                            (var "mkDecl")
+                                                                            (var "name"))
+                                                                          (var "expr")))
+                                                                      (var "rest4"))))
+                                                                (app
+                                                                  (var "snd")
+                                                                  (var "exprPair"))))
+                                                            (app
+                                                              (var "fst")
+                                                              (var "exprPair"))))
+                                                        (app
+                                                          (app
+                                                            (var "fromMaybe")
+                                                            (var "nil"))
+                                                          (var "exprResult")))))
+                                                  (app
+                                                    (var "parseExpr")
+                                                    (var "rest3"))))
+                                              (app
+                                                (var "tail")
+                                                (var "rest2"))))
+                                          (var "nothing"))
+                                        (lam "_"
+                                          (var "nothing"))))
+                                    (app
+                                      (var "head")
+                                      (var "rest2")))))
+                              (app
+                                (var "tail")
+                                (var "rest"))))))
+                      (app
+                        (var "head")
+                        (var "rest")))))
+                (var "nothing")))
+            (app
+              (var "tail")
+              (var "tokens"))))
+        (app
+          (var "head")
+          (var "tokens"))))))
+
+(def "parseDecls"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "tokens"
+        (lam "acc"
+          (app
+            (lam "declResult"
+              (app
+                (app
+                  (app
+                    (var "if")
+                    (app
+                      (var "isNothing")
+                      (var "declResult")))
+                  (app
+                    (app
+                      (var "pair")
+                      (app
+                        (var "reverse")
+                        (var "acc")))
+                    (var "tokens")))
+                (app
+                  (lam "declPair"
+                    (app
+                      (lam "decl"
+                        (app
+                          (lam "rest"
+                            (app
+                              (app
+                                (var "rec")
+                                (var "rest"))
+                              (app
+                                (app
+                                  (var "cons")
+                                  (var "decl"))
+                                (var "acc"))))
+                          (app
+                            (var "snd")
+                            (var "declPair"))))
+                      (app
+                        (var "fst")
+                        (var "declPair"))))
+                  (app
+                    (app
+                      (var "fromMaybe")
+                      (var "nil"))
+                    (var "declResult")))))
+            (app
+              (var "parseDecl")
+              (var "tokens"))))))))
+
+(def "parseProgram"
+  (lam "tokens"
+    (app
+      (lam "declsResult"
+        (app
+          (lam "decls"
+            (app
+              (lam "rest"
+                (app
+                  (app
+                    (app
+                      (var "if")
+                      (app
+                        (var "isEmpty")
+                        (var "rest")))
+                    (var "nothing"))
+                  (app
+                    (lam "exprResult"
+                      (app
+                        (app
+                          (app
+                            (var "if")
+                            (app
+                              (var "isNothing")
+                              (var "exprResult")))
+                          (var "nothing"))
+                        (app
+                          (lam "exprPair"
+                            (app
+                              (lam "mainExpr"
+                                (app
+                                  (var "just")
+                                  (app
+                                    (app
+                                      (var "pair")
+                                      (var "decls"))
+                                    (var "mainExpr"))))
+                              (app
+                                (var "fst")
+                                (var "exprPair"))))
+                          (app
+                            (app
+                              (var "fromMaybe")
+                              (var "nil"))
+                            (var "exprResult")))))
+                    (app
+                      (var "parseExpr")
+                      (var "rest")))))
+              (app
+                (var "snd")
+                (var "declsResult"))))
+          (app
+            (var "fst")
+            (var "declsResult"))))
+      (app
+        (app
+          (var "parseDecls")
+          (var "tokens"))
+        (var "nil")))))
+
+(def "desugarExpr"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "expr"
+        (app
+          (app
+            (app
+              (app
+                (var "expr")
+                (lam "name"
+                  (app
+                    (var "mkVar")
+                    (var "name"))))
+              (lam "param"
+                (lam "body"
+                  (app
+                    (app
+                      (var "mkLam")
+                      (var "param"))
+                    (app
+                      (var "rec")
+                      (var "body"))))))
+            (lam "func"
+              (lam "arg"
+                (app
+                  (app
+                    (var "mkApp")
+                    (app
+                      (var "rec")
+                      (var "func")))
+                  (app
+                    (var "rec")
+                    (var "arg"))))))
+          (lam "name"
+            (lam "value"
+              (lam "body"
+                (app
+                  (app
+                    (var "mkApp")
+                    (app
+                      (app
+                        (var "mkLam")
+                        (var "name"))
+                      (app
+                        (var "rec")
+                        (var "body"))))
+                  (app
+                    (var "rec")
+                    (var "value")))))))))))
+
+(def "desugarDecl"
+  (lam "decl"
+    (lam "body"
+      (app
+        (lam "name"
+          (app
+            (lam "value"
+              (app
+                (app
+                  (var "mkApp")
+                  (app
+                    (app
+                      (var "mkLam")
+                      (var "name"))
+                    (var "body")))
+                (app
+                  (var "desugarExpr")
+                  (var "value"))))
+            (app
+              (var "declExpr")
+              (var "decl"))))
+        (app
+          (var "declName")
+          (var "decl"))))))
+
+(def "desugar"
+  (lam "program"
+    (app
+      (lam "decls"
+        (app
+          (lam "mainExpr"
+            (app
+              (app
+                (app
+                  (var "foldr")
+                  (var "desugarDecl"))
+                (app
+                  (var "desugarExpr")
+                  (var "mainExpr")))
+              (var "decls")))
+          (app
+            (var "snd")
+            (var "program"))))
+      (app
+        (var "fst")
+        (var "program")))))
+
+(def "escapeString"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "str"
+        (lam "acc"
+          (app
+            (app
+              (app
+                (var "if")
+                (app
+                  (var "isEmpty")
+                  (var "str")))
+              (app
+                (var "reverse")
+                (var "acc")))
+            (app
+              (lam "ch"
+                (app
+                  (app
+                    (app
+                      (var "if")
+                      (app
+                        (app
+                          (var "eqChar")
+                          (var "ch"))
+                        (var "charQuote")))
+                    (app
+                      (app
+                        (var "rec")
+                        (app
+                          (var "tail")
+                          (var "str")))
+                      (app
+                        (app
+                          (var "cons")
+                          (var "charQuote"))
+                        (app
+                          (app
+                            (var "cons")
+                            (var "charBackslash"))
+                          (var "acc")))))
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (app
+                            (var "eqChar")
+                            (var "ch"))
+                          (var "charBackslash")))
+                      (app
+                        (app
+                          (var "rec")
+                          (app
+                            (var "tail")
+                            (var "str")))
+                        (app
+                          (app
+                            (var "cons")
+                            (var "charBackslash"))
+                          (app
+                            (app
+                              (var "cons")
+                              (var "charBackslash"))
+                            (var "acc")))))
+                    (app
+                      (app
+                        (var "rec")
+                        (app
+                          (var "tail")
+                          (var "str")))
+                      (app
+                        (app
+                          (var "cons")
+                          (var "ch"))
+                        (var "acc"))))))
+              (app
+                (var "head")
+                (var "str")))))))))
+
+(def "quotedString"
+  (lam "str"
+    (app
+      (lam "escaped"
+        (app
+          (app
+            (var "cons")
+            (var "charQuote"))
+          (app
+            (app
+              (var "append")
+              (var "escaped"))
+            (app
+              (app
+                (var "cons")
+                (var "charQuote"))
+              (var "nil")))))
+      (app
+        (app
+          (var "escapeString")
+          (var "str"))
+        (var "nil")))))
+
+(def "toSExprHelper"
+  (app
+    (var "fix")
+    (lam "rec"
+      (lam "expr"
+        (lam "indent"
+          (app
+            (app
+              (app
+                (app
+                  (var "expr")
+                  (lam "name"
+                    (app
+                      (app
+                        (var "append")
+                        (app
+                          (app
+                            (var "cons")
+                            (var "charLParen"))
+                          (app
+                            (app
+                              (var "append")
+                              (var "sexpVar"))
+                            (app
+                              (app
+                                (var "cons")
+                                (var "charSpace"))
+                              (var "nil")))))
+                      (app
+                        (app
+                          (var "append")
+                          (app
+                            (var "quotedString")
+                            (var "name")))
+                        (app
+                          (app
+                            (var "cons")
+                            (var "charRParen"))
+                          (var "nil"))))))
+                (lam "param"
+                  (lam "body"
+                    (app
+                      (lam "newIndent"
+                        (app
+                          (app
+                            (var "append")
+                            (app
+                              (app
+                                (var "cons")
+                                (var "charLParen"))
+                              (app
+                                (app
+                                  (var "append")
+                                  (var "sexpLam"))
+                                (app
+                                  (app
+                                    (var "cons")
+                                    (var "charSpace"))
+                                  (var "nil")))))
+                          (app
+                            (app
+                              (var "append")
+                              (app
+                                (var "quotedString")
+                                (var "param")))
+                            (app
+                              (app
+                                (var "append")
+                                (app
+                                  (app
+                                    (var "cons")
+                                    (var "charNewline"))
+                                  (var "nil")))
+                              (app
+                                (app
+                                  (var "append")
+                                  (app
+                                    (app
+                                      (var "rec")
+                                      (var "body"))
+                                    (var "newIndent")))
+                                (app
+                                  (app
+                                    (var "cons")
+                                    (var "charRParen"))
+                                  (var "nil")))))))
+                      (app
+                        (app
+                          (var "add")
+                          (var "indent"))
+                        (var "nat2"))))))
+              (lam "func"
+                (lam "arg"
+                  (app
+                    (lam "newIndent"
+                      (app
+                        (app
+                          (var "append")
+                          (app
+                            (app
+                              (var "cons")
+                              (var "charLParen"))
+                            (app
+                              (app
+                                (var "append")
+                                (var "sexpApp"))
+                              (app
+                                (app
+                                  (var "cons")
+                                  (var "charNewline"))
+                                (var "nil")))))
+                        (app
+                          (app
+                            (var "append")
+                            (app
+                              (app
+                                (var "rec")
+                                (var "func"))
+                              (var "newIndent")))
+                          (app
+                            (app
+                              (var "append")
+                              (app
+                                (app
+                                  (var "cons")
+                                  (var "charNewline"))
+                                (var "nil")))
+                            (app
+                              (app
+                                (var "append")
+                                (app
+                                  (app
+                                    (var "rec")
+                                    (var "arg"))
+                                  (var "newIndent")))
+                              (app
+                                (app
+                                  (var "cons")
+                                  (var "charRParen"))
+                                (var "nil")))))))
+                    (app
+                      (app
+                        (var "add")
+                        (var "indent"))
+                      (var "nat2"))))))
+            (lam "_"
+              (lam "_"
+                (lam "_"
+                  (var "nil"))))))))))
+
+(def "toSExpr"
+  (lam "expr"
+    (app
+      (app
+        (var "toSExprHelper")
+        (var "expr"))
+      (var "nat0"))))
+
+(def "errorMsg"
+  (app
+    (app
+      (var "cons")
+      (var "charE"))
+    (app
+      (app
+        (var "cons")
+        (var "charR"))
+      (app
+        (app
+          (var "cons")
+          (var "charR"))
+        (app
+          (app
+            (var "cons")
+            (var "charO"))
+          (app
+            (app
+              (var "cons")
+              (var "charR"))
+            (var "nil")))))))
+
+(def "compile"
+  (lam "source"
+    (app
+      (lam "tokensResult"
+        (app
+          (app
+            (app
+              (var "if")
+              (app
+                (var "isNothing")
+                (var "tokensResult")))
+            (var "errorMsg"))
+          (app
+            (lam "tokens"
+              (app
+                (lam "programResult"
+                  (app
+                    (app
+                      (app
+                        (var "if")
+                        (app
+                          (var "isNothing")
+                          (var "programResult")))
+                      (var "errorMsg"))
+                    (app
+                      (lam "program"
+                        (app
+                          (lam "desugared"
+                            (app
+                              (var "toSExpr")
+                              (var "desugared")))
+                          (app
+                            (var "desugar")
+                            (var "program"))))
+                      (app
+                        (app
+                          (var "fromMaybe")
+                          (var "nil"))
+                        (var "programResult")))))
+                (app
+                  (var "parseProgram")
+                  (var "tokens"))))
+            (app
+              (app
+                (var "fromMaybe")
+                (var "nil"))
+              (var "tokensResult")))))
+      (app
+        (app
+          (var "tokenize")
+          (var "source"))
+        (var "nil")))))
+
+(def "main"
+  (lam "args"
+    (app
+      (app
+        (app
+          (var "if")
+          (app
+            (var "isEmpty")
+            (var "args")))
+        (var "errorMsg"))
+      (app
+        (var "compile")
+        (app
+          (var "head")
+          (var "args"))))))
+

@@ -1,0 +1,504 @@
+# compiler.ulc
+# Bootstrapping compiler written in ULC (using Scott encoding for pattern matching)
+# 
+# Dependencies from stdlib:
+# - combinator.ulc: fix
+# - bool.ulc: true, false, if, or, not, and
+# - nat.ulc: nat0-nat8, eqNat, add
+# - pair.ulc: pair, fst, snd
+# - maybe.ulc: nothing, just, isNothing, fromMaybe
+# - list.ulc: nil, cons, isEmpty, head, tail, reverse, append, foldr
+# - char.ulc: character constants (charSpace, charTab, charNewline, charCR, charHash, 
+#             charBackslash, charDot, charLParen, charRParen, charEquals, 
+#             charUnderscore, charQuote, charLower*, charE, charR, charO)
+#             string functions (stringEq, stringAppend)
+#             character predicates (isAlpha, isAlphaNum, isSpace)
+
+# ============ Token type (Scott encoding) ============
+# Token constructors using Scott encoding
+# Each token type is a function that takes 9 continuations (one for each token type)
+# and applies the appropriate one
+
+def mkTokLambda = \onLambda.\onDot.\onLParen.\onRParen.\onLet.\onIn.\onEquals.\onDef.\onIdent.
+  onLambda
+
+def mkTokDot = \onLambda.\onDot.\onLParen.\onRParen.\onLet.\onIn.\onEquals.\onDef.\onIdent.
+  onDot
+
+def mkTokLParen = \onLambda.\onDot.\onLParen.\onRParen.\onLet.\onIn.\onEquals.\onDef.\onIdent.
+  onLParen
+
+def mkTokRParen = \onLambda.\onDot.\onLParen.\onRParen.\onLet.\onIn.\onEquals.\onDef.\onIdent.
+  onRParen
+
+def mkTokLet = \onLambda.\onDot.\onLParen.\onRParen.\onLet.\onIn.\onEquals.\onDef.\onIdent.
+  onLet
+
+def mkTokIn = \onLambda.\onDot.\onLParen.\onRParen.\onLet.\onIn.\onEquals.\onDef.\onIdent.
+  onIn
+
+def mkTokEquals = \onLambda.\onDot.\onLParen.\onRParen.\onLet.\onIn.\onEquals.\onDef.\onIdent.
+  onEquals
+
+def mkTokDef = \onLambda.\onDot.\onLParen.\onRParen.\onLet.\onIn.\onEquals.\onDef.\onIdent.
+  onDef
+
+def mkTokIdent = \value.\onLambda.\onDot.\onLParen.\onRParen.\onLet.\onIn.\onEquals.\onDef.\onIdent.
+  onIdent value
+
+# ============ AST type (Scott encoding) ============
+# Expr constructors using Scott encoding
+# Var name = \onVar.\onLam.\onApp.\onLet. onVar name
+# Lam param body = \onVar.\onLam.\onApp.\onLet. onLam param body
+# App func arg = \onVar.\onLam.\onApp.\onLet. onApp func arg
+# Let name value body = \onVar.\onLam.\onApp.\onLet. onLet name value body
+
+def mkVar = \name.\onVar.\onLam.\onApp.\onLet.
+  onVar name
+
+def mkLam = \param.\body.\onVar.\onLam.\onApp.\onLet.
+  onLam param body
+
+def mkApp = \func.\arg.\onVar.\onLam.\onApp.\onLet.
+  onApp func arg
+
+def mkLet = \name.\value.\body.\onVar.\onLam.\onApp.\onLet.
+  onLet name value body
+
+# Decl = (name, expr)
+def mkDecl = \name.\expr.pair name expr
+def declName = fst
+def declExpr = snd
+
+# ============ Helper functions ============
+
+# Keyword string constants
+def kwLet = cons charLowerL (cons charLowerE (cons charLowerT nil))
+def kwIn = cons charLowerI (cons charLowerN nil)
+def kwDef = cons charLowerD (cons charLowerE (cons charLowerF nil))
+
+# S-Expression tag strings for code generation
+def sexpVar = cons charLowerV (cons charLowerA (cons charLowerR nil))
+def sexpLam = cons charLowerL (cons charLowerA (cons charLowerM nil))
+def sexpApp = cons charLowerA (cons charLowerP (cons charLowerP nil))
+
+# Skip whitespace characters (使用标准库的 isSpace)
+def skipWhitespace = fix (\rec.\str.
+  if (isEmpty str)
+    str
+    (if (isSpace (head str))
+       (rec (tail str))
+       str))
+
+# Skip comments (from # to end of line)
+def skipComment = \str.
+  if (isEmpty str)
+    str
+    (if (eqChar (head str) charHash)
+      (let rest = fix (\rec.\s.
+        if (isEmpty s)
+          s
+          (if (eqChar (head s) charNewline)
+            (tail s)
+            (rec (tail s))))
+      in skipWhitespace (rest (tail str)))
+      str)
+
+# Skip whitespace and comments
+def skipSpaceAndComments = fix (\rec.\str.
+  let s1 = skipWhitespace str in
+  let s2 = skipComment s1 in
+  if (stringEq s1 s2)
+    s1
+    (rec s2))
+
+# Check if character is identifier start (letter or underscore)
+def isIdentStart = \ch.
+  or (isAlpha ch) (eqChar ch charUnderscore)
+
+def isIdentChar = \ch.
+  or (isAlphaNum ch) (eqChar ch charUnderscore)
+
+# Read identifier
+def readIdent = \str.
+  let helper = fix (\rec.\s.\acc.
+    if (isEmpty s)
+      (pair (reverse acc) s)
+      (if (isIdentChar (head s))
+        (rec (tail s) (cons (head s) acc))
+        (pair (reverse acc) s)))
+  in helper str nil
+
+# ============ Lexical analysis ============
+
+def tokenize = fix (\rec.\str.\acc.
+  let s = skipSpaceAndComments str in
+  if (isEmpty s)
+    (just (reverse acc))
+    (let ch = head s in
+     if (eqChar ch charBackslash)
+       (rec (tail s) (cons mkTokLambda acc))
+     (if (eqChar ch charDot)
+       (rec (tail s) (cons mkTokDot acc))
+     (if (eqChar ch charLParen)
+       (rec (tail s) (cons mkTokLParen acc))
+     (if (eqChar ch charRParen)
+       (rec (tail s) (cons mkTokRParen acc))
+     (if (eqChar ch charEquals)
+       (rec (tail s) (cons mkTokEquals acc))
+     (if (isIdentStart ch)
+       (let result = readIdent s in
+        let ident = fst result in
+        let rest = snd result in
+        if (stringEq ident kwLet)
+          (rec rest (cons mkTokLet acc))
+        (if (stringEq ident kwIn)
+          (rec rest (cons mkTokIn acc))
+        (if (stringEq ident kwDef)
+          (rec rest (cons mkTokDef acc))
+          (rec rest (cons (mkTokIdent ident) acc)))))
+       nothing)))))))
+
+# ============ Parsing ============
+
+# parseAtom: [Token] -> Maybe (Expr, [Token])
+# Pattern match on token using Scott encoding
+def parseAtom = \tokens.
+  if (isEmpty tokens)
+    nothing
+    (let tok = head tokens in
+     let rest = tail tokens in
+     
+     # Pattern match on token type by passing continuations (Scott encoding)
+     tok
+       # onLambda: \param.expr
+       (if (isEmpty rest)
+         nothing
+         (let tok2 = head rest in
+          tok2
+            nothing  # onLambda
+            nothing  # onDot  
+            nothing  # onLParen
+            nothing  # onRParen
+            nothing  # onLet
+            nothing  # onIn
+            nothing  # onEquals
+            nothing  # onDef
+            # onIdent param
+            (\param.
+              let rest2 = tail rest in
+              if (isEmpty rest2)
+                nothing
+                (let tok3 = head rest2 in
+                 tok3
+                   nothing  # onLambda
+                   # onDot
+                   (let rest3 = tail rest2 in
+                    let bodyResult = parseExpr rest3 in
+                    if (isNothing bodyResult)
+                      nothing
+                      (let bodyPair = fromMaybe nil bodyResult in
+                       let body = fst bodyPair in
+                       let rest4 = snd bodyPair in
+                       just (pair (mkLam param body) rest4)))
+                   nothing  # onLParen
+                   nothing  # onRParen
+                   nothing  # onLet
+                   nothing  # onIn
+                   nothing  # onEquals
+                   nothing  # onDef
+                   (\_.nothing)))))  # onIdent
+       
+       # onDot
+       nothing
+       
+       # onLParen: (expr)
+       (let exprResult = parseExpr rest in
+        if (isNothing exprResult)
+          nothing
+          (let exprPair = fromMaybe nil exprResult in
+           let expr = fst exprPair in
+           let rest2 = snd exprPair in
+           if (isEmpty rest2)
+             nothing
+             (let tok2 = head rest2 in
+              tok2
+                nothing  # onLambda
+                nothing  # onDot
+                nothing  # onLParen
+                # onRParen
+                (just (pair expr (tail rest2)))
+                nothing  # onLet
+                nothing  # onIn
+                nothing  # onEquals
+                nothing  # onDef
+                (\_.nothing))))  # onIdent
+       
+       # onRParen
+       nothing
+       
+       # onLet: let name = value in body
+       (if (isEmpty rest)
+         nothing
+         (let tok2 = head rest in
+          tok2
+            nothing  # onLambda
+            nothing  # onDot
+            nothing  # onLParen
+            nothing  # onRParen
+            nothing  # onLet
+            nothing  # onIn
+            nothing  # onEquals
+            nothing  # onDef
+            # onIdent name
+            (\name.
+              let rest2 = tail rest in
+              if (isEmpty rest2)
+                nothing
+                (let tok3 = head rest2 in
+                 tok3
+                   nothing  # onLambda
+                   nothing  # onDot
+                   nothing  # onLParen
+                   nothing  # onRParen
+                   nothing  # onLet
+                   nothing  # onIn
+                   # onEquals
+                   (let rest3 = tail rest2 in
+                    let valueResult = parseExpr rest3 in
+                    if (isNothing valueResult)
+                      nothing
+                      (let valuePair = fromMaybe nil valueResult in
+                       let value = fst valuePair in
+                       let rest4 = snd valuePair in
+                       if (isEmpty rest4)
+                         nothing
+                         (let tok4 = head rest4 in
+                          tok4
+                            nothing  # onLambda
+                            nothing  # onDot
+                            nothing  # onLParen
+                            nothing  # onRParen
+                            nothing  # onLet
+                            # onIn
+                            (let rest5 = tail rest4 in
+                             let bodyResult = parseExpr rest5 in
+                             if (isNothing bodyResult)
+                               nothing
+                               (let bodyPair = fromMaybe nil bodyResult in
+                                let body = fst bodyPair in
+                                let rest6 = snd bodyPair in
+                                just (pair (mkLet name value body) rest6)))
+                            nothing  # onEquals
+                            nothing  # onDef
+                            (\_.nothing))))  # onIdent
+                   nothing  # onDef
+                   (\_.nothing)))))  # onIdent
+       
+       # onIn
+       nothing
+       
+       # onEquals
+       nothing
+       
+       # onDef
+       nothing
+       
+       # onIdent name: variable
+       (\name.just (pair (mkVar name) rest)))
+
+# parseExpr: [Token] -> Maybe (Expr, [Token])
+def parseExpr = \tokens.
+  let firstResult = parseAtom tokens in
+  if (isNothing firstResult)
+    nothing
+    (let firstPair = fromMaybe nil firstResult in
+     let first = fst firstPair in
+     let rest = snd firstPair in
+     let helper = fix (\rec.\acc.\toks.
+         let nextResult = parseAtom toks in
+         if (isNothing nextResult)
+           (pair acc toks)
+           (let nextPair = fromMaybe nil nextResult in
+            let next = fst nextPair in
+            let remaining = snd nextPair in
+            rec (mkApp acc next) remaining))
+     in let result = helper first rest in
+        just result)
+
+# parseDecl: [Token] -> Maybe (Decl, [Token])
+# Matches: def name = expr
+def parseDecl = \tokens.
+  if (isEmpty tokens)
+    nothing
+    (let tok = head tokens in
+     let rest = tail tokens in
+     tok
+       nothing  # onLambda
+       nothing  # onDot
+       nothing  # onLParen
+       nothing  # onRParen
+       nothing  # onLet
+       nothing  # onIn
+       nothing  # onEquals
+       # onDef
+       (if (isEmpty rest)
+         nothing
+         (let tok2 = head rest in
+          tok2
+            nothing  # onLambda
+            nothing  # onDot
+            nothing  # onLParen
+            nothing  # onRParen
+            nothing  # onLet
+            nothing  # onIn
+            nothing  # onEquals
+            nothing  # onDef
+            # onIdent name
+            (\name.
+              let rest2 = tail rest in
+              if (isEmpty rest2)
+                nothing
+                (let tok3 = head rest2 in
+                 tok3
+                   nothing  # onLambda
+                   nothing  # onDot
+                   nothing  # onLParen
+                   nothing  # onRParen
+                   nothing  # onLet
+                   nothing  # onIn
+                   # onEquals
+                   (let rest3 = tail rest2 in
+                    let exprResult = parseExpr rest3 in
+                    if (isNothing exprResult)
+                      nothing
+                      (let exprPair = fromMaybe nil exprResult in
+                       let expr = fst exprPair in
+                       let rest4 = snd exprPair in
+                       just (pair (mkDecl name expr) rest4)))
+                   nothing  # onDef
+                   (\_.nothing)))))  # onIdent
+       nothing)
+
+# parseDecls: [Token] -> ([Decl], [Token])
+def parseDecls = fix (\rec.\tokens.\acc.
+  let declResult = parseDecl tokens in
+  if (isNothing declResult)
+    (pair (reverse acc) tokens)
+    (let declPair = fromMaybe nil declResult in
+     let decl = fst declPair in
+     let rest = snd declPair in
+     rec rest (cons decl acc)))
+
+# parseProgram: [Token] -> Maybe (([Decl], Expr))
+def parseProgram = \tokens.
+  let declsResult = parseDecls tokens nil in
+  let decls = fst declsResult in
+  let rest = snd declsResult in
+  if (isEmpty rest)
+    nothing
+    (let exprResult = parseExpr rest in
+     if (isNothing exprResult)
+       nothing
+       (let exprPair = fromMaybe nil exprResult in
+        let mainExpr = fst exprPair in
+        just (pair decls mainExpr)))
+
+# ============ Desugaring ============
+
+# desugarExpr: Expr -> Expr
+# Pattern match on Expr using Scott encoding
+def desugarExpr = fix (\rec.\expr.
+  expr
+    # onVar name: leave as is
+    (\name.mkVar name)
+    # onLam param body: desugar body
+    (\param.\body.mkLam param (rec body))
+    # onApp func arg: desugar both
+    (\func.\arg.mkApp (rec func) (rec arg))
+    # onLet name value body: desugar to (\name.body) value
+    (\name.\value.\body.
+      mkApp (mkLam name (rec body)) (rec value)))
+
+# desugarDecl: Decl -> Expr -> Expr
+def desugarDecl = \decl.\body.
+  let name = declName decl in
+  let value = declExpr decl in
+  mkApp (mkLam name body) (desugarExpr value)
+
+# desugar: ([Decl], Expr) -> Expr
+def desugar = \program.
+  let decls = fst program in
+  let mainExpr = snd program in
+  foldr desugarDecl (desugarExpr mainExpr) decls
+
+# ============ Code generation (convert to S-Expression) ============
+
+# escapeString: String -> String
+def escapeString = fix (\rec.\str.\acc.
+  if (isEmpty str)
+    (reverse acc)
+    (let ch = head str in
+     if (eqChar ch charQuote)
+       (rec (tail str) (cons charQuote (cons charBackslash acc)))
+     (if (eqChar ch charBackslash)
+       (rec (tail str) (cons charBackslash (cons charBackslash acc)))
+       (rec (tail str) (cons ch acc)))))
+
+# quotedString: String -> String
+def quotedString = \str.
+  let escaped = escapeString str nil in
+  cons charQuote (append escaped (cons charQuote nil))
+
+# toSExprHelper: Expr -> Int -> String
+# Pattern match on Expr using Scott encoding
+def toSExprHelper = fix (\rec.\expr.\indent.
+  expr
+    # onVar name: (var "name")
+    (\name.
+      append (cons charLParen (append sexpVar (cons charSpace nil)))
+             (append (quotedString name) (cons charRParen nil)))
+    # onLam param body: (lam "param"\n  body)
+    (\param.\body.
+      let newIndent = add indent nat2 in
+      append (cons charLParen (append sexpLam (cons charSpace nil)))
+      (append (quotedString param)
+      (append (cons charNewline nil)
+      (append (rec body newIndent)
+              (cons charRParen nil)))))
+    # onApp func arg: (app\n  func\n  arg)
+    (\func.\arg.
+      let newIndent = add indent nat2 in
+      append (cons charLParen (append sexpApp (cons charNewline nil)))
+      (append (rec func newIndent)
+      (append (cons charNewline nil)
+      (append (rec arg newIndent)
+              (cons charRParen nil)))))
+    # onLet: should not happen after desugaring
+    (\_.\_.\_.nil))
+
+# toSExpr: Expr -> String
+def toSExpr = \expr.toSExprHelper expr nat0
+
+# ============ Main compiler function ============
+
+# Error message constant
+def errorMsg = cons charE (cons charR (cons charR (cons charO (cons charR nil))))
+
+def compile = \source.
+  let tokensResult = tokenize source nil in
+  if (isNothing tokensResult)
+    errorMsg
+    (let tokens = fromMaybe nil tokensResult in
+     let programResult = parseProgram tokens in
+     if (isNothing programResult)
+       errorMsg
+       (let program = fromMaybe nil programResult in
+        let desugared = desugar program in
+        toSExpr desugared))
+
+def main = \args.
+  if (isEmpty args)
+    errorMsg
+    (compile (head args))
+
